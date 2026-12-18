@@ -1,0 +1,3618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Bản Đồ Biome Hành Tinh Mira — Mini World: CREATA</title>
+  <style>
+*,::before,::after{box-sizing:border-box;border:0 solid #334155}
+html,body{margin:0;padding:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;background:#020617;color:#f1f5f9;overflow-x:hidden}
+h1,h2,p{margin:0;font-size:inherit}
+button,input,select{font:inherit;color:inherit;margin:0;padding:0;background-color:transparent}
+select{background-color:#1e293b}
+button{cursor:pointer}
+canvas{image-rendering:pixelated;touch-action:none}
+.space-y-1>:not([hidden])~:not([hidden]){margin-top:.25rem}
+.scrollbar-thin::-webkit-scrollbar{width:6px;height:6px}.scrollbar-thin::-webkit-scrollbar-track{background:#1e293b}.scrollbar-thin::-webkit-scrollbar-thumb{background:#475569;border-radius:3px}
+.border{border-width:1px}
+.rounded{border-radius:.25rem}
+.border-b{border-bottom-width:1px}
+.border-l{border-left-width:1px}
+.border-t{border-top-width:1px}
+.border-transparent{border-color:transparent}
+.border-white\/20{border-color:rgba(255,255,255,0.2)}
+.border-white\/30{border-color:rgba(255,255,255,0.3)}
+.mb-2{margin-bottom:0.5rem}
+.ml-1{margin-left:0.25rem}
+.ml-2{margin-left:0.5rem}
+.mr-0\.5{margin-right:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-2{margin-top:0.5rem}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.pl-1{padding-left:0.25rem}
+.pt-0\.5{padding-top:0.125rem}
+.pt-1\.5{padding-top:0.375rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.rounded-lg{border-radius:.5rem}
+.rounded-sm{border-radius:.125rem}
+.border-b-2{border-bottom-width:2px}
+.border-emerald-500{border-color:rgba(16,185,129,1)}
+.border-emerald-500\/40{border-color:rgba(16,185,129,0.4)}
+.border-slate-300{border-color:rgba(203,213,225,1)}
+.border-slate-700{border-color:rgba(51,65,85,1)}
+.border-slate-700\/70{border-color:rgba(51,65,85,0.7)}
+.border-slate-700\/80{border-color:rgba(51,65,85,0.8)}
+.border-slate-800{border-color:rgba(30,41,59,1)}
+.border-slate-800\/80{border-color:rgba(30,41,59,0.8)}
+.border-x-2{border-left-width:2px;border-right-width:2px}
+.max-w-\[85vw\]{max-width:85vw}
+.min-w-0{min-width:0}
+.min-w-\[52px\]{min-width:52px}
+.placeholder-slate-500::placeholder{color:rgba(100,116,139,1)}
+.pointer-events-none{pointer-events:none}
+.absolute{position:absolute}
+.block{display:block}
+.flex{display:flex}
+.grid{display:grid}
+.relative{position:relative}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uppercase{text-transform:uppercase}
+.bg-transparent{background-color:transparent}
+.bottom-3{bottom:0.75rem}
+.cursor-grab{cursor:grab}
+.cursor-pointer{cursor:pointer}
+.flex-1{flex:1 1 0%;min-height:0;min-width:0}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.font-mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.font-semibold{font-weight:600}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.h-1\.5{height:0.375rem}
+.h-3{height:0.75rem}
+.h-3\.5{height:0.875rem}
+.h-4{height:1rem}
+.h-8{height:2rem}
+.h-full{height:100%}
+.h-screen{height:100vh;height:100dvh}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-snug{line-height:1.375}
+.leading-tight{line-height:1.25}
+.left-3{left:0.75rem}
+.overflow-hidden{overflow:hidden}
+.right-0{right:0rem}
+.right-3{right:0.75rem}
+.select-none{-webkit-user-select:none;user-select:none}
+.shadow-lg{box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.shrink-0{flex-shrink:0}
+.text-\[11px\]{font-size:11px}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-white{color:rgba(255,255,255,1)}
+.text-xs{font-size:.75rem;line-height:1rem}
+.top-3{top:0.75rem}
+.tracking-wider{letter-spacing:.05em}
+.w-16{width:4rem}
+.w-20{width:5rem}
+.w-28{width:7rem}
+.w-3{width:0.75rem}
+.w-3\.5{width:0.875rem}
+.w-4{width:1rem}
+.w-8{width:2rem}
+.w-80{width:20rem}
+.w-full{width:100%}
+.whitespace-nowrap{white-space:nowrap}
+.z-10{z-index:10}
+.z-20{z-index:20}
+.z-30{z-index:30}
+.accent-amber-400{accent-color:rgba(251,191,36,1)}
+.accent-cyan-400{accent-color:rgba(34,211,238,1)}
+.accent-emerald-500{accent-color:rgba(16,185,129,1)}
+.accent-lime-500{accent-color:rgba(132,204,22,1)}
+.accent-purple-500{accent-color:rgba(168,85,247,1)}
+.accent-red-500{accent-color:rgba(239,68,68,1)}
+.bg-emerald-600{background-color:rgba(5,150,105,1)}
+.bg-emerald-600\/20{background-color:rgba(5,150,105,0.2)}
+.bg-emerald-950\/80{background-color:rgba(2,44,34,0.8)}
+.bg-sky-600\/90{background-color:rgba(2,132,199,0.9)}
+.bg-slate-700{background-color:rgba(51,65,85,1)}
+.bg-slate-800{background-color:rgba(30,41,59,1)}
+.bg-slate-800\/40{background-color:rgba(30,41,59,0.4)}
+.bg-slate-800\/70{background-color:rgba(30,41,59,0.7)}
+.bg-slate-900{background-color:rgba(15,23,42,1)}
+.bg-slate-900\/60{background-color:rgba(15,23,42,0.6)}
+.bg-slate-900\/85{background-color:rgba(15,23,42,0.85)}
+.bg-slate-900\/90{background-color:rgba(15,23,42,0.9)}
+.bg-slate-900\/95{background-color:rgba(15,23,42,0.95)}
+.bg-slate-950{background-color:rgba(2,6,23,1)}
+.col-span-2{grid-column:span 2/span 2}
+.gap-x-3{column-gap:0.75rem}
+.gap-x-4{column-gap:1rem}
+.gap-y-1{row-gap:0.25rem}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inset-y-0{top:0;bottom:0}
+.overflow-y-auto{overflow-y:auto}
+.text-amber-300{color:rgba(252,211,77,1)}
+.text-amber-400{color:rgba(251,191,36,1)}
+.text-cyan-300{color:rgba(103,232,249,1)}
+.text-emerald-300{color:rgba(110,231,183,1)}
+.text-emerald-400{color:rgba(52,211,153,1)}
+.text-lime-400{color:rgba(163,230,53,1)}
+.text-purple-400{color:rgba(192,132,252,1)}
+.text-red-400{color:rgba(248,113,113,1)}
+.text-sky-300{color:rgba(125,211,252,1)}
+.text-slate-200{color:rgba(226,232,240,1)}
+.text-slate-300{color:rgba(203,213,225,1)}
+.text-slate-400{color:rgba(148,163,184,1)}
+.text-slate-500{color:rgba(100,116,139,1)}
+.translate-x-full{transform:translateX(100%)}
+.hidden{display:none}
+.active\:cursor-grabbing:active{cursor:grabbing}
+.hover\:text-white:hover{color:rgba(255,255,255,1)}
+.active\:bg-emerald-700:active{background-color:rgba(4,120,87,1)}
+.focus\:border-emerald-500:focus{border-color:rgba(16,185,129,1)}
+.hover\:bg-emerald-500:hover{background-color:rgba(16,185,129,1)}
+.hover\:bg-sky-500:hover{background-color:rgba(14,165,233,1)}
+.hover\:bg-slate-700:hover{background-color:rgba(51,65,85,1)}
+.hover\:bg-slate-800:hover{background-color:rgba(30,41,59,1)}
+.hover\:text-amber-300:hover{color:rgba(252,211,77,1)}
+.focus-within\:border-emerald-500:focus-within{border-color:rgba(16,185,129,1)}
+.focus\:outline-none:focus{outline:none}
+@media(min-width:640px){.sm\:right-auto{right:auto}.sm\:block{display:block}.sm\:flex{display:flex}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:w-36{width:9rem}.sm\:max-w-\[calc\(100\%-220px\)\]{max-width:calc(100% - 220px)}}
+@media(min-width:768px){.md\:flex{display:flex}}
+@media(min-width:1024px){.lg\:hidden{display:none}.lg\:static{position:static}.lg\:translate-x-0{transform:none}}
+.bg-fuchsia-600{background-color:rgba(192,38,211,1)}.rounded-md{border-radius:.375rem}.transition-colors{transition-property:color,background-color,border-color;transition-duration:150ms}.bg-amber-500\/20{background-color:rgba(245,158,11,0.2)}.hover\:bg-amber-500\/30:hover{background-color:rgba(245,158,11,0.3)}.border-amber-400\/50{border-color:rgba(251,191,36,0.5)}.text-amber-200{color:rgba(253,230,138,1)}.accent-sky-400{accent-color:rgba(56,189,248,1)}.text-slate-100{color:#f1f5f9}
+  
+html,body{height:100dvh;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#mapCanvas{touch-action:none;-webkit-touch-callout:none}
+#mobileToolbar{-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#mobileToolbar::-webkit-scrollbar{display:none}
+@media(max-width:1023px){
+  #mobileToolbar{flex-wrap:nowrap;overflow-x:auto;padding-top:6px;padding-bottom:6px;gap:6px}
+  #mobileToolbar>*{flex-shrink:0}
+  #mobileToolbar .tb-group{flex-wrap:nowrap}
+  #sidebar{transition:transform .22s ease;box-shadow:-12px 0 32px rgba(0,0,0,.5)}
+  #hoverHud{padding-bottom:calc(0.5rem + env(safe-area-inset-bottom,0px))}
+}
+@media(hover:none) and (pointer:coarse){
+  button,select,input[type="text"],input[type="number"]{min-height:32px}
+}
+#sidebarBackdrop{background:rgba(2,6,23,.6);backdrop-filter:blur(2px);transition:opacity .2s ease}
+</style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden bg-slate-950 text-slate-100">
+
+  <!-- Top Header & Seed Controls -->
+  <header class="bg-slate-900 border-b border-slate-800 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 z-20 shrink-0">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-sm shrink-0">
+        MW
+      </div>
+      <div>
+        <h1 id="mapTitle" class="text-sm sm:text-base font-bold text-white leading-tight">Bản Đồ Biome Hành Tinh Mira</h1>
+        <p id="mapSubtitle" class="text-[11px] text-slate-400 leading-tight hidden sm:block">Mini World: CREATA (Hành tinh Mira — 1.7.15)</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Planet Switcher (Mira / Horas) -->
+      <div class="flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-xs font-semibold shrink-0" role="group" aria-label="Chọn hành tinh">
+        <button id="planetMiraBtn" type="button" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white transition-colors">Mira</button>
+        <button id="planetHorasBtn" type="button" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition-colors">Horas</button>
+      </div>
+
+      <!-- Horas Layer Switcher -->
+      <div id="horasLayerWrap" class="hidden flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-xs font-semibold shrink-0" role="group" aria-label="Chọn lớp Horas">
+        <button id="horasAirBtn" type="button" class="px-2 py-1 rounded-md bg-fuchsia-600 text-white transition-colors">Đảo bay</button>
+        <button id="horasSurfBtn" type="button" class="px-2 py-1 rounded-md text-slate-300 hover:text-white transition-colors">Bề mặt</button>
+      </div>
+
+      <!-- Seed Input -->
+      <div class="flex items-center bg-slate-800 border border-slate-700 rounded-lg overflow-hidden focus-within:border-emerald-500">
+        <span class="px-2.5 text-xs font-medium text-slate-400 select-none">Code</span>
+        <input id="seedInput" type="text" value="A5ARGPBN6" placeholder="Nhập code..."
+          class="bg-transparent text-sm text-white px-1.5 py-1.5 w-28 sm:w-36 focus:outline-none font-mono" />
+        <button id="randomSeedBtn" type="button" title="Code ngẫu nhiên"
+          class="px-2 py-1.5 text-slate-400 hover:text-white hover:bg-slate-700 text-xs border-l border-slate-700">
+          🎲
+        </button>
+      </div>
+
+      <!-- Game Mode (for Spawn Point) -->
+      <select id="gameModeSelect" title="Chế độ chơi (ảnh hưởng vị trí Spawn)"
+        class="bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">
+        <option value="survival">Sinh tồn</option>
+        <option value="creative">Dev</option>
+      </select>
+
+      <!-- World Size -->
+      <select id="worldSizeSelect" title="Kích thước quần xã"
+        class="bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">
+        <option value="1">Mặc định (4)</option>
+        <option value="3">Thế giới lớn (6)</option>
+      </select>
+
+      <button id="generateBtn" type="button"
+        class="bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg shadow-sm">
+        Tạo bản đồ
+      </button>
+
+      <!-- Mobile Sidebar Toggle -->
+      <button id="toggleSidebarBtn" type="button"
+        class="lg:hidden bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-700">
+        Chú giải
+      </button>
+    </div>
+  </header>
+
+  <!-- Secondary Toolbar: Coordinates & Display Toggles -->
+  <div id="mobileToolbar" class="bg-slate-900/90 border-b border-slate-800 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs z-10 shrink-0">
+    <div class="tb-group flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-1">
+        <label for="coordXInput" class="text-slate-400 font-medium">X</label>
+        <input id="coordXInput" type="number" value="0" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono focus:outline-none focus:border-emerald-500" />
+        <label for="coordZInput" class="text-slate-400 font-medium ml-1">Z</label>
+        <input id="coordZInput" type="number" value="0" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-white font-mono focus:outline-none focus:border-emerald-500" />
+        <button id="goCoordsBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded border border-slate-700 font-medium">Đi tới</button>
+        <button id="homeBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded border border-slate-700" title="Về gốc tọa độ (0, 0)">Về (0,0)</button>
+      </div>
+    </div>
+
+    <div class="tb-group flex flex-wrap items-center gap-2">
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80">
+        <input id="toggleChunkGrid" type="checkbox" checked class="accent-emerald-500 rounded" />
+        <span class="text-slate-300">Lưới Chunk</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80">
+        <input id="toggleRegionGrid" type="checkbox" class="accent-emerald-500 rounded" />
+        <span class="text-slate-300">Vùng 512</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80" title="Điểm hồi sinh ban đầu (Spawn) theo chế độ Sinh tồn / Dev">
+        <input id="toggleSpawn" type="checkbox" checked class="accent-amber-400 rounded" />
+        <span class="text-amber-300 font-medium">Spawn</span>
+      </label>
+      <button id="goSpawnBtn" type="button" title="Di chuyển camera tới điểm Spawn"
+        class="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-medium">
+        ⚑ Tới Spawn
+      </button>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80">
+        <input id="toggleSnowyMtn" type="checkbox" checked class="accent-emerald-500 rounded" />
+        <span class="text-slate-300">Núi Tuyết</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80" title="Đánh dấu Núi Lửa (42–46) & Tế Đàn Núi Lửa">
+        <input id="toggleVolcano" type="checkbox" checked class="accent-red-500 rounded" />
+        <span class="text-slate-300">Núi Lửa</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80" title="Đánh dấu Ốc Đảo (47–48)">
+        <input id="toggleOasis" type="checkbox" checked class="accent-lime-500 rounded" />
+        <span class="text-slate-300">Ốc Đảo</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80" title="Tô sáng vùng Biome có thể sinh Làng (19, 61), Kho báu & Hải tặc (50–55), Rạn san hô (49), Tế đàn Băng (57–60, 62) và vòng cấm 25 chunk (400 block)">
+        <input id="toggleRngZones" type="checkbox" class="accent-cyan-400 rounded" />
+        <span class="text-slate-300">Vùng Làng / Kho báu</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80" title="Hiển thị lớp Đảo Bay (xấp xỉ)">
+        <input id="toggleAirIsland" type="checkbox" class="accent-sky-400 rounded" />
+        <span class="text-sky-300">☁ Đảo Bay (xấp xỉ)</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80" title="Dùng nội suy Voronoi 1:1 khi phóng to">
+        <input id="toggleVoronoi" type="checkbox" checked class="accent-emerald-500 rounded" />
+        <span class="text-slate-300">Voronoi 1:1</span>
+      </label>
+
+      <div class="flex items-center bg-slate-800 border border-slate-700 rounded overflow-hidden">
+        <button id="zoomOutBtn" type="button" class="px-2.5 py-1 hover:bg-slate-700 text-slate-200 font-bold">−</button>
+        <span id="zoomLabel" class="px-2 text-slate-300 font-mono min-w-[52px] text-center">1.0x</span>
+        <button id="zoomInBtn" type="button" class="px-2.5 py-1 hover:bg-slate-700 text-slate-200 font-bold">+</button>
+      </div>
+
+      <button id="exportPngBtn" type="button"
+        class="bg-sky-600/90 hover:bg-sky-500 text-white font-medium px-2.5 py-1 rounded">
+        Tải ảnh PNG
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace: Map Canvas + Sidebar -->
+  <div class="flex-1 flex relative overflow-hidden">
+
+    <!-- Map Viewport -->
+    <main id="mapContainer" class="flex-1 relative bg-slate-950 overflow-hidden select-none cursor-grab active:cursor-grabbing">
+      <canvas id="mapCanvas" class="w-full h-full block"></canvas>
+
+      <!-- Floating Top-Left Status Badge (loading / filter only) -->
+      <div id="seedInfoBadge" class="hidden absolute top-3 left-3 bg-slate-900/85 border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs pointer-events-none shadow-lg flex flex-col gap-1">
+        <div id="loadingBanner" class="hidden text-sky-300 font-medium"></div>
+        <div id="filterBanner" class="hidden text-amber-300 font-medium flex items-center gap-1.5">
+          <span>Đang lọc:</span>
+          <span id="filterBiomeName"></span>
+        </div>
+      </div>
+
+      <!-- Floating Bottom-Left Hover HUD -->
+      <div id="hoverHud" class="z-10 absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-[calc(100%-220px)] bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-xs shadow-lg pointer-events-none flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">Tọa độ:</span>
+          <span id="hoverCoords" class="font-mono text-white font-semibold">X: 0, Z: 0</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">Chunk:</span>
+          <span id="hoverChunk" class="font-mono text-slate-200">(0, 0)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="hoverSwatch" class="w-3 h-3 rounded-sm border border-white/30 inline-block bg-slate-700"></span>
+          <span id="hoverBiome" class="font-semibold text-emerald-300">—</span>
+        </div>
+      </div>
+
+      <!-- Floating Bottom-Right Scale Bar -->
+      <div class="z-10 hidden sm:flex absolute bottom-3 right-3 bg-slate-900/85 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 items-center gap-2 pointer-events-none shadow-lg whitespace-nowrap">
+        <div id="scaleBarLine" class="h-1.5 border-x-2 border-b-2 border-slate-300 w-16"></div>
+        <span id="scaleBarText" class="font-mono">128 blocks</span>
+      </div>
+    </main>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="hidden lg:hidden fixed inset-0 z-20"></div>
+
+    <!-- Right Sidebar: Pin Inspector & Biome Legend -->
+    <aside id="sidebar"
+      class="w-80 max-w-[85vw] bg-slate-900 border-l border-slate-800 flex flex-col shrink-0 z-30 absolute inset-y-0 right-0 translate-x-full lg:static lg:translate-x-0">
+
+      <!-- Pinned Coordinate Card -->
+      <div class="p-3 border-b border-slate-800 bg-slate-900/95">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Điểm đang ghim</h2>
+          <div class="flex items-center gap-2"><button id="clearPinBtn" type="button" class="text-[11px] text-slate-400 hover:text-white hidden">Bỏ ghim</button><button id="closeSidebarBtn" type="button" aria-label="Đóng chú giải" class="lg:hidden px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 text-xs leading-none">✕</button></div>
+        </div>
+        <div id="pinCard" class="bg-slate-800/70 border border-slate-700/80 rounded-lg p-2.5 text-xs">
+          <p class="text-slate-400">Chạm hoặc nhấp vào bản đồ để ghim tọa độ (kéo 1 ngón/chuột để di chuyển, chụm 2 ngón hoặc cuộn chuột để phóng to/thu nhỏ).</p>
+        </div>
+      </div>
+
+      <!-- Find Nearest Structure / Biome -->
+      <div class="p-3 border-b border-slate-800 bg-slate-900/90">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Tìm gần nhất</h2>
+          <span id="nearestOriginLabel" class="text-[11px] font-mono text-slate-400">Từ tâm (0, 0)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <select id="nearestTargetSelect"
+            class="flex-1 min-w-0 bg-slate-800 border border-slate-700 text-xs text-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:border-emerald-500">
+          </select>
+          <button id="findNearestBtn" type="button"
+            class="bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">
+            Tìm
+          </button>
+        </div>
+        <div id="nearestResult" class="hidden mt-2 text-[11px] text-slate-300 leading-snug"></div>
+      </div>
+
+      <!-- Structures Summary -->
+      <div class="px-3 py-2 border-b border-slate-800 bg-slate-900/60 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Núi Tuyết:</span>
+          <span id="snowyMtnCount" class="font-mono text-sky-300 font-semibold">0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Núi Lửa:</span>
+          <span id="volcanoCount" class="font-mono text-red-400 font-semibold">0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Ốc Đảo:</span>
+          <span id="oasisCount" class="font-mono text-lime-400 font-semibold">0</span>
+        </div>
+      </div>
+
+      <!-- Biome Filter & Search -->
+      <div class="p-3 border-b border-slate-800 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Quần xã (Biomes)</h2>
+          <button id="clearFilterBtn" type="button" class="text-[11px] text-amber-400 hover:text-amber-300 font-medium hidden">
+            Xóa lọc
+          </button>
+        </div>
+        <input id="biomeSearchInput" type="text" placeholder="Tìm tên biome..."
+          class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      </div>
+
+      <!-- Biome Legend List -->
+      <div id="biomeLegendList" class="flex-1 overflow-y-auto p-2 space-y-1 scrollbar-thin"></div>
+    </aside>
+  </div>
+
+
+  <script id="engine">
+    // =========================================================================
+    // 1. BIOME DEFINITIONS
+    // =========================================================================
+    const BIOMES = {
+      0:  { name: 'Biển Cạn', color: '#2b6cb0', group: 'Biển' },
+      49: { name: 'Biển Sâu', color: '#1e40af', group: 'Biển' },
+      9:  { name: 'Đại Dương Băng Giá', color: '#60a5fa', group: 'Băng Tuyết' },
+      19: { name: 'Bãi Biển', color: '#e9d8a6', group: 'Bờ biển' },
+      18: { name: 'Sông', color: '#38bdf8', group: 'Nước' },
+      10: { name: 'Sông Băng', color: '#93c5fd', group: 'Băng Tuyết' },
+      1:  { name: 'Thảo Nguyên', color: '#65a30d', group: 'Đất liền' },
+      3:  { name: 'Rừng', color: '#15803d', group: 'Rừng' },
+      14: { name: 'Đồi Rừng', color: '#166534', group: 'Rừng' },
+      6:  { name: 'Rừng Lá Kim', color: '#3f6212', group: 'Rừng' },
+      15: { name: 'Đồi Rừng Lá Kim', color: '#4d7c0f', group: 'Rừng' },
+      7:  { name: 'Rừng Rậm', color: '#14532d', group: 'Rừng' },
+      17: { name: 'Đồi Rừng Rậm', color: '#064e3b', group: 'Rừng' },
+      39: { name: 'Rừng Mưa', color: '#065f46', group: 'Rừng' },
+      2:  { name: 'Sa Mạc', color: '#eab308', group: 'Sa mạc' },
+      13: { name: 'Đồi Sa Mạc', color: '#ca8a04', group: 'Sa mạc' },
+      47: { name: 'Ốc Đảo Sa Mạc', color: '#84cc16', group: 'Sa mạc' },
+      48: { name: 'Hồ Sa Mạc', color: '#22d3ee', group: 'Sa mạc' },
+      4:  { name: 'Vách Núi', color: '#78716c', group: 'Núi' },
+      20: { name: 'Vùng Ven Vách Núi', color: '#a8a29e', group: 'Núi' },
+      5:  { name: 'Đầm lầy', color: '#475569', group: 'Đất ngập nước' },
+      11: { name: 'Đất Đỏ', color: '#ea580c', group: 'Đặc biệt' },
+      12: { name: 'Bờ Biển Đất Đỏ', color: '#fb923c', group: 'Đặc biệt' },
+      23: { name: 'Thung Lũng', color: '#0d9488', group: 'Thung lũng' },
+      24: { name: 'Vùng Ven Thung Lũng', color: '#2dd4bf', group: 'Thung lũng' },
+      25: { name: 'Thung Lũng Rừng Trúc', color: '#10b981', group: 'Thung lũng' },
+      26: { name: 'Lưu Vực Cây Đào', color: '#f472b6', group: 'Thung lũng' },
+      40: { name: 'Đồng Bằng Đảo Hoang', color: '#4ade80', group: 'Đảo' },
+      50: { name: 'Bờ Biển Đảo Hoang', color: '#86efac', group: 'Đảo' },
+      51: { name: 'Trung Tâm Đảo Hoang', color: '#22c55e', group: 'Đảo' },
+      52: { name: 'Bờ Biển Đảo Đất Đỏ', color: '#f97316', group: 'Đảo' },
+      53: { name: 'Trung Tâm Đảo Đất Đỏ', color: '#c2410c', group: 'Đảo' },
+      54: { name: 'Bờ Biển Đảo San Hô', color: '#c084fc', group: 'Đảo' },
+      55: { name: 'Trung Tâm Đảo San Hô', color: '#9333ea', group: 'Đảo' },
+      8:  { name: 'Băng Tuyết', color: '#e2e8f0', group: 'Băng Tuyết' },
+      16: { name: 'Núi Băng', color: '#cbd5e1', group: 'Băng Tuyết' },
+      56: { name: 'Rừng Lá Kim Phủ Tuyết', color: '#94a3b8', group: 'Băng Tuyết' },
+      63: { name: 'Hồ Đóng Băng', color: '#bae6fd', group: 'Băng Tuyết' },
+      57: { name: 'Đỉnh Chính Núi Tuyết', color: '#ffffff', group: 'Núi Tuyết' },
+      58: { name: 'Đỉnh Phụ Núi Tuyết', color: '#f1f5f9', group: 'Núi Tuyết' },
+      59: { name: 'Dãy Núi Tuyết', color: '#e0f2fe', group: 'Núi Tuyết' },
+      60: { name: 'Trung Bộ Núi Tuyết', color: '#cbd5e1', group: 'Núi Tuyết' },
+      61: { name: 'Chân Núi Tuyết', color: '#64748b', group: 'Núi Tuyết' },
+      62: { name: 'Trung Bộ Núi Tuyết Đỉnh Phụ', color: '#94a3b8', group: 'Núi Tuyết' },
+      42: { name: 'Núi Lửa', color: '#991b1b', group: 'Núi Lửa' },
+      43: { name: 'Chân Núi Lửa', color: '#7c2d12', group: 'Núi Lửa' },
+      44: { name: 'Khe Nứt Núi Lửa', color: '#ea580c', group: 'Núi Lửa' },
+      45: { name: 'Rìa Núi Lửa', color: '#57534e', group: 'Núi Lửa' },
+      46: { name: 'Miệng Núi Lửa (Tế Đàn)', color: '#f97316', group: 'Núi Lửa' },
+      64: { name: 'Hẻm núi', color: '#b45309', group: 'Hẻm núi' },
+      65: { name: 'Ranh giới hẻm núi', color: '#d97706', group: 'Hẻm núi' },
+      // Horas
+      27: { name: 'Bề mặt hành tinh (Horas)', color: '#3b0764', group: 'Horas', dim: 'horas' },
+      28: { name: 'Đồi bề mặt hành tinh (Horas)', color: '#581c87', group: 'Horas', dim: 'horas' },
+      29: { name: 'Khu đồng bằng tế đàn (Horas)', color: '#4c1d95', group: 'Horas', dim: 'horas' },
+      31: { name: 'Vùng đồi (Horas)', color: '#7c3aed', group: 'Horas', dim: 'horas' },
+      30: { name: 'Núi cao (Horas)', color: '#6d28d9', group: 'Horas', dim: 'horas' },
+      32: { name: 'Ô giữ chỗ đảo bay (Horas)', color: '#1e1b4b', group: 'Horas', dim: 'horas' },
+      33: { name: 'Đảo bay hành tinh (Horas)', color: '#c026d3', group: 'Horas', dim: 'horas' },
+      34: { name: 'Địa hình phụ đảo bay 1 (Horas)', color: '#e879f9', group: 'Horas', dim: 'horas' },
+      35: { name: 'Địa hình phụ đảo bay 2 (Horas)', color: '#38bdf8', group: 'Horas', dim: 'horas' },
+      36: { name: 'Địa hình phụ đảo bay 3 (Horas)', color: '#2dd4bf', group: 'Horas', dim: 'horas' },
+      37: { name: 'Địa hình phụ đảo bay 4 (Horas)', color: '#f472b6', group: 'Horas', dim: 'horas' },
+      38: { name: 'Rìa đảo bay (Horas)', color: '#fbbf24', group: 'Horas', dim: 'horas' }
+    };
+
+    const BIOME_RGB = {};
+    for (const [idStr, info] of Object.entries(BIOMES)) {
+      const hex = info.color.replace('#', '');
+      BIOME_RGB[Number(idStr)] = [
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16)
+      ];
+    }
+
+    // =========================================================================
+    // 2. SEED & BIOME ENGINE
+    // =========================================================================
+    const MASK64 = 0xFFFFFFFFFFFFFFFFn;
+    const MASK48 = 0xFFFFFFFFFFFFn;
+    const MASK32 = 0xFFFFFFFFn;
+    const LCG_A = 0x5851F42D4C957F2Dn;
+    const LCG_C = 0x14057B7EF767814Fn;
+
+    function cDivTrunc(a, b) {
+      return Math.trunc(a / b);
+    }
+
+    function cMod(a, b) {
+      const r = a % b;
+      return r === 0 ? 0 : r;
+    }
+
+    const CRYPT_TABLE = (() => {
+      const table = new Uint32Array(5 * 0x100);
+      let seed = 0x100001;
+      for (let index1 = 0; index1 < 0x100; index1++) {
+        let index2 = index1;
+        for (let k = 0; k < 5; k++) {
+          seed = (seed * 125 + 3) % 0x2AAAAB;
+          const temp1 = (seed & 0xFFFF) << 16;
+          seed = (seed * 125 + 3) % 0x2AAAAB;
+          const temp2 = seed & 0xFFFF;
+          table[index2] = (temp1 | temp2) >>> 0;
+          index2 += 0x100;
+        }
+      }
+      return table;
+    })();
+
+    const textEncoder = new TextEncoder();
+
+    function stringUtilHash(str, hashType) {
+      let seed1 = 0x7FED7FED >>> 0;
+      let seed2 = 0xEEEEEEEE >>> 0;
+      const bytes = textEncoder.encode(str);
+      const offset = hashType * 0x100;
+      for (let i = 0; i < bytes.length; i++) {
+        const ch = bytes[i];
+        seed1 = (((seed1 + seed2) >>> 0) ^ CRYPT_TABLE[offset + ch]) >>> 0;
+        seed2 = (ch + seed1 + seed2 + ((seed2 << 5) >>> 0) + 3) >>> 0;
+      }
+      return seed1 >>> 0;
+    }
+
+    function seedFromString(str) {
+      const h0 = stringUtilHash(str, 0);
+      const h1 = stringUtilHash(str, 1);
+      const h2 = stringUtilHash(str, 2);
+      const h3 = stringUtilHash(str, 3);
+      const h4 = stringUtilHash(str, 4);
+      const low = ((Math.imul(h0, h1) >>> 0) ^ h4) >>> 0;
+      const high = ((Math.imul(h2, h3) >>> 0) ^ h4) >>> 0;
+      return ((BigInt(high) << 32n) | BigInt(low)) & MASK64;
+    }
+
+    function wsXform(worldSeed64) {
+      const lo = worldSeed64 & MASK32;
+      const hi = (worldSeed64 >> 32n) & MASK32;
+      return ((lo << 16n) ^ hi) & MASK64;
+    }
+
+    function mulhi32(a, b) {
+      const al = a & 0xFFFF, ah = a >>> 16, bl = b & 0xFFFF, bh = b >>> 16;
+      const t = ah * bl + ((al * bl) >>> 16);
+      const u = al * bh + (t & 0xFFFF);
+      return (ah * bh + (t >>> 16) + (u >>> 16)) >>> 0;
+    }
+
+    class GenLayer {
+      constructor(baseSeedIn, parent = null) {
+        const s = BigInt(baseSeedIn) & MASK64;
+        let bs = s;
+        for (let i = 0; i < 3; i++) {
+          bs = (bs * ((bs * LCG_A + LCG_C) & MASK64) + s) & MASK64;
+        }
+        this.baseSeed = bs;
+        this.wl = 0;
+        this.wh = 0;
+        this.parent = parent;
+        this.cl = 0;
+        this.ch = 0;
+      }
+
+      initWorldGenSeed(seed64) {
+        const s = seed64 & MASK64;
+        if (this.parent !== null) {
+          this.parent.initWorldGenSeed(s);
+        }
+        let wgs = s;
+        for (let i = 0; i < 3; i++) {
+          wgs = (wgs * ((wgs * LCG_A + LCG_C) & MASK64) + this.baseSeed) & MASK64;
+        }
+        this.wl = Number(wgs & MASK32) | 0;
+        this.wh = Number(wgs >> 32n) | 0;
+      }
+
+      // chunkSeed = chunkSeed * (chunkSeed * LCG_A + LCG_C) + add  (mod 2^64), giữ 2 nửa 32-bit
+      step(addHi, addLo) {
+        const sl = this.cl, sh = this.ch;
+        const lo = (Math.imul(sl, 0x4C957F2D) >>> 0) + 0xF767814F;
+        const tl = lo >>> 0;
+        const th = (mulhi32(sl, 0x4C957F2D) + Math.imul(sl, 0x5851F42D) + Math.imul(sh, 0x4C957F2D) +
+                    0x14057B7E + (lo > 0xFFFFFFFF ? 1 : 0)) | 0;
+        const pl = (Math.imul(sl, tl) >>> 0) + (addLo >>> 0);
+        this.cl = pl | 0;
+        this.ch = (mulhi32(sl, tl) + Math.imul(sl, th) + Math.imul(sh, tl) + addHi + (pl > 0xFFFFFFFF ? 1 : 0)) | 0;
+      }
+
+      initChunkSeed(x, y) {
+        const xl = x >>> 0, xh = x < 0 ? 0xFFFFFFFF : 0;
+        const yl = y >>> 0, yh = y < 0 ? 0xFFFFFFFF : 0;
+        let sl = this.wl, sh = this.wh;
+        for (let i = 0; i < 4; i++) {
+          const odd = i & 1;
+          const lo = (Math.imul(sl, 0x4C957F2D) >>> 0) + 0xF767814F;
+          const tl = lo >>> 0;
+          const th = (mulhi32(sl, 0x4C957F2D) + Math.imul(sl, 0x5851F42D) + Math.imul(sh, 0x4C957F2D) +
+                      0x14057B7E + (lo > 0xFFFFFFFF ? 1 : 0)) | 0;
+          const pl = (Math.imul(sl, tl) >>> 0) + (odd ? yl : xl);
+          const nh = (mulhi32(sl, tl) + Math.imul(sl, th) + Math.imul(sh, tl) + (odd ? yh : xh) + (pl > 0xFFFFFFFF ? 1 : 0)) | 0;
+          sl = pl | 0;
+          sh = nh;
+        }
+        this.cl = sl;
+        this.ch = sh;
+      }
+
+      // lấy 32 bit bắt đầu từ bit 24
+      peek() {
+        return ((this.cl >>> 24) | (this.ch << 8)) >>> 0;
+      }
+
+      nextInt(n) {
+        const r = this.peek() % n;
+        this.step(this.wh, this.wl);
+        return r;
+      }
+
+      selectRandom2(a, b) {
+        return this.nextInt(2) === 0 ? a : b;
+      }
+
+      selectRandom4(a, b, c, d) {
+        const idx = this.nextInt(4);
+        if (idx === 0) return a;
+        if (idx === 1) return b;
+        if (idx === 2) return c;
+        return d;
+      }
+
+      selectModeOrRandom(a, b, c, d) {
+        if (b === c && c === d) return b;
+        if (a === b && a === c) return a;
+        if (a === b && a === d) return a;
+        if (a === c && a === d) return a;
+        if (a === b && c !== d) return a;
+        if (a === c && b !== d) return a;
+        if (a === d && b !== c) return a;
+        if (b === c && a !== d) return b;
+        if (b === d && a !== c) return b;
+        if (c === d && a !== b) return c;
+        return this.selectRandom4(a, b, c, d);
+      }
+    }
+
+    class LayerIsland extends GenLayer {
+      getInts(x, y, w, h) {
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            this.initChunkSeed(x + ix, y + iy);
+            out[iy * w + ix] = this.nextInt(10) === 0 ? 1 : 0;
+          }
+        }
+        if (x <= 0 && x > -w && y <= 0 && y > -h) {
+          out[(-y) * w + (-x)] = 1;
+        }
+        return out;
+      }
+    }
+
+    class LayerFuzzyZoom extends GenLayer {
+      getInts(x, y, w, h) {
+        const px = x >> 1, py = y >> 1;
+        const pw = (w >> 1) + 2, ph = (h >> 1) + 2;
+        const p = this.parent.getInts(px, py, pw, ph);
+        const tw = (pw - 1) << 1, th = (ph - 1) << 1;
+        const tmp = new Int32Array(tw * th);
+        for (let iy = 0; iy < ph - 1; iy++) {
+          let a = p[iy * pw];
+          let b = p[(iy + 1) * pw];
+          for (let ix = 0; ix < pw - 1; ix++) {
+            const c = p[iy * pw + ix + 1];
+            const d = p[(iy + 1) * pw + ix + 1];
+            const row0 = (iy << 1) * tw + (ix << 1);
+            const row1 = ((iy << 1) + 1) * tw + (ix << 1);
+            if (a === b && a === c && a === d) {
+              tmp[row0] = tmp[row0 + 1] = tmp[row1] = tmp[row1 + 1] = a;
+              a = c;
+              b = d;
+              continue;
+            }
+            this.initChunkSeed((ix + px) << 1, (iy + py) << 1);
+            tmp[row0] = a;
+            tmp[row1] = this.selectRandom2(a, b);
+            tmp[row0 + 1] = this.selectRandom2(a, c);
+            tmp[row1 + 1] = this.selectRandom4(a, c, b, d);
+            a = c;
+            b = d;
+          }
+        }
+        const out = new Int32Array(w * h);
+        const ox = x & 1, oy = y & 1;
+        for (let iy = 0; iy < h; iy++) {
+          const src = (iy + oy) * tw + ox;
+          out.set(tmp.subarray(src, src + w), iy * w);
+        }
+        return out;
+      }
+    }
+
+    class LayerZoom extends GenLayer {
+      getInts(x, y, w, h) {
+        const px = x >> 1, py = y >> 1;
+        const pw = (w >> 1) + 2, ph = (h >> 1) + 2;
+        const p = this.parent.getInts(px, py, pw, ph);
+        const tw = (pw - 1) << 1, th = (ph - 1) << 1;
+        const tmp = new Int32Array(tw * th);
+        for (let iy = 0; iy < ph - 1; iy++) {
+          let a = p[iy * pw];
+          let b = p[(iy + 1) * pw];
+          for (let ix = 0; ix < pw - 1; ix++) {
+            const c = p[iy * pw + ix + 1];
+            const d = p[(iy + 1) * pw + ix + 1];
+            const row0 = (iy << 1) * tw + (ix << 1);
+            const row1 = ((iy << 1) + 1) * tw + (ix << 1);
+            if (a === b && a === c && a === d) {
+              tmp[row0] = tmp[row0 + 1] = tmp[row1] = tmp[row1 + 1] = a;
+              a = c;
+              b = d;
+              continue;
+            }
+            this.initChunkSeed((ix + px) << 1, (iy + py) << 1);
+            tmp[row0] = a;
+            tmp[row1] = this.selectRandom2(a, b);
+            tmp[row0 + 1] = this.selectRandom2(a, c);
+            tmp[row1 + 1] = this.selectModeOrRandom(a, c, b, d);
+            a = c;
+            b = d;
+          }
+        }
+        const out = new Int32Array(w * h);
+        const ox = x & 1, oy = y & 1;
+        for (let iy = 0; iy < h; iy++) {
+          const src = (iy + oy) * tw + ox;
+          out.set(tmp.subarray(src, src + w), iy * w);
+        }
+        return out;
+      }
+
+      static magnify(seed, parent, count) {
+        let cur = parent;
+        for (let i = 0; i < count; i++) {
+          cur = new LayerZoom(seed + i, cur);
+        }
+        return cur;
+      }
+    }
+
+    class LayerZoomPriority extends GenLayer {
+      constructor(baseSeed, parent, priorityList) {
+        super(baseSeed, parent);
+        this.prioritySet = new Set(priorityList);
+      }
+
+      getInts(x, y, w, h) {
+        const px = x >> 1, py = y >> 1;
+        const pw = (w >> 1) + 2, ph = (h >> 1) + 2;
+        const p = this.parent.getInts(px, py, pw, ph);
+        const tw = (pw - 1) << 1, th = (ph - 1) << 1;
+        const tmp = new Int32Array(tw * th);
+        for (let iy = 0; iy < ph - 1; iy++) {
+          let a = p[iy * pw];
+          let b = p[(iy + 1) * pw];
+          for (let ix = 0; ix < pw - 1; ix++) {
+            const c = p[iy * pw + ix + 1];
+            const d = p[(iy + 1) * pw + ix + 1];
+            const row0 = (iy << 1) * tw + (ix << 1);
+            const row1 = ((iy << 1) + 1) * tw + (ix << 1);
+            if (a === b && a === c && a === d) {
+              tmp[row0] = tmp[row0 + 1] = tmp[row1] = tmp[row1 + 1] = a;
+              a = c;
+              b = d;
+              continue;
+            }
+            this.initChunkSeed((ix + px) << 1, (iy + py) << 1);
+            if (this.prioritySet.has(a)) {
+              tmp[row0] = a;
+              tmp[row1] = a;
+              tmp[row0 + 1] = a;
+              tmp[row1 + 1] = a;
+            } else {
+              const bEff = this.prioritySet.has(b) ? a : b;
+              const cEff = this.prioritySet.has(c) ? a : c;
+              const dEff = this.prioritySet.has(d) ? a : d;
+              tmp[row0] = a;
+              tmp[row1] = this.selectRandom2(a, bEff);
+              tmp[row0 + 1] = this.selectRandom2(a, cEff);
+              tmp[row1 + 1] = this.selectModeOrRandom(a, cEff, bEff, dEff);
+            }
+            a = c;
+            b = d;
+          }
+        }
+        const out = new Int32Array(w * h);
+        const ox = x & 1, oy = y & 1;
+        for (let iy = 0; iy < h; iy++) {
+          const src = (iy + oy) * tw + ox;
+          out.set(tmp.subarray(src, src + w), iy * w);
+        }
+        return out;
+      }
+    }
+
+    class LayerAddIsland extends GenLayer {
+      constructor(baseSeed, parent, iceOceanFlag = 0) {
+        super(baseSeed, parent);
+        this.iceOceanFlag = iceOceanFlag;
+      }
+
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const tl = p[iy * pw + ix];
+            const tr = p[iy * pw + ix + 2];
+            const bl = p[(iy + 2) * pw + ix];
+            const br = p[(iy + 2) * pw + ix + 2];
+            const c = p[(iy + 1) * pw + ix + 1];
+            if (c === 0 && (tl !== 0 || tr !== 0 || bl !== 0 || br !== 0)) {
+              this.initChunkSeed(x + ix, y + iy);
+              let cnt = 1, k = 1;
+              if (tl !== 0) { if (this.nextInt(cnt) === 0) k = tl; cnt++; }
+              if (tr !== 0) { if (this.nextInt(cnt) === 0) k = tr; cnt++; }
+              if (bl !== 0) { if (this.nextInt(cnt) === 0) k = bl; cnt++; }
+              if (br !== 0) { if (this.nextInt(cnt) === 0) k = br; }
+              if (this.nextInt(3) === 0) {
+                out[iy * w + ix] = k;
+              } else {
+                out[iy * w + ix] = k === 8 ? 9 : 0;
+              }
+            } else if (c > 0 && (tl === 0 || tr === 0 || bl === 0 || br === 0)) {
+              this.initChunkSeed(x + ix, y + iy);
+              if (this.nextInt(5) === 0) {
+                if (c === 8) {
+                  out[iy * w + ix] = this.iceOceanFlag !== 0 ? 9 : 8;
+                } else {
+                  out[iy * w + ix] = 0;
+                }
+              } else {
+                out[iy * w + ix] = c;
+              }
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerAddSnowIce extends GenLayer {
+      constructor(baseSeed, parent, iceGenProb = 3) {
+        super(baseSeed, parent);
+        this.iceGenProb = iceGenProb;
+      }
+
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + 1) * pw + ix + 1];
+            if (c === 0) {
+              out[iy * w + ix] = 0;
+            } else {
+              this.initChunkSeed(x + ix, y + iy);
+              const r = this.nextInt(this.iceGenProb);
+              if (r === 0 && cMod(x + ix, 3) === 0 && cMod(y + iy, 3) === 0) {
+                out[iy * w + ix] = 8;
+              } else {
+                out[iy * w + ix] = 1;
+              }
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerPassThrough extends GenLayer {
+      getInts(x, y, w, h) {
+        return this.parent.getInts(x, y, w, h);
+      }
+    }
+
+    class LayerAddMushroom extends GenLayer {
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const tl = p[iy * pw + ix];
+            const tr = p[iy * pw + ix + 2];
+            const bl = p[(iy + 2) * pw + ix];
+            const br = p[(iy + 2) * pw + ix + 2];
+            const c = p[(iy + 1) * pw + ix + 1];
+            if (c === 0 && tl === 0 && tr === 0 && bl === 0 && br === 0 &&
+                (this.initChunkSeed(x + ix, y + iy), this.nextInt(100) === 0)) {
+              out[iy * w + ix] = 11;
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerBiome extends GenLayer {
+      static TABLE = [
+        [2, 100], [3, 100], [4, 100], [5, 100], [1, 100],
+        [6, 100], [7, 100], [39, 100], [40, 65]
+      ];
+      static TOTAL_WEIGHT = 865;
+      static KEEP_SET = new Set([11, 27, 32, 42, 8, 9]);
+
+      pickBiome() {
+        let r = this.nextInt(LayerBiome.TOTAL_WEIGHT);
+        for (let i = 0; i < LayerBiome.TABLE.length; i++) {
+          const [bid, weight] = LayerBiome.TABLE[i];
+          r -= weight;
+          if (r < 0) {
+            if (bid === 4) {
+              return ((this.ch >>> 0) * 4 + (this.cl >>> 30)) % 3 === 0 ? 23 : 4;
+            }
+            return bid;
+          }
+        }
+        return 0;
+      }
+
+      getInts(x, y, w, h) {
+        const p = this.parent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            this.initChunkSeed(x + ix, y + iy);
+            const c = p[iy * w + ix];
+            if (c === 0) {
+              out[iy * w + ix] = 0;
+            } else if (LayerBiome.KEEP_SET.has(c)) {
+              out[iy * w + ix] = c;
+            } else {
+              out[iy * w + ix] = this.pickBiome();
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerHills extends GenLayer {
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + 1) * pw + ix + 1];
+            let r3 = 1;
+            if (c === 1 || c === 3 || c === 6 || c === 7) {
+              this.initChunkSeed(x + ix, y + iy);
+              r3 = this.nextInt(3);
+            }
+            let sub = c;
+            if (r3 === 0 && c !== 2) {
+              if (c === 3) sub = 14;
+              else if (c === 6) sub = 15;
+              else if (c === 1) sub = 3;
+              else if (c === 7) sub = 17;
+            }
+            if (sub !== c) {
+              const u = p[iy * pw + ix + 1];
+              const l = p[(iy + 1) * pw + ix];
+              const r = p[(iy + 1) * pw + ix + 2];
+              const d = p[(iy + 2) * pw + ix + 1];
+              out[iy * w + ix] = (u === c && l === c && r === c && d === c) ? sub : c;
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerGridPlace extends GenLayer {
+      constructor(baseSeed, parent, target, replacement, interval, thickness, rate) {
+        super(baseSeed, parent);
+        this.target = target;
+        this.replacement = replacement;
+        this.interval = interval;
+        this.thickness = thickness;
+        this.rate = rate;
+      }
+
+      getInts(x, y, w, h) {
+        const t = this.thickness;
+        const pad = 2 * t;
+        const pw = w + 2 * pad, ph = h + 2 * pad;
+        const p = this.parent.getInts(x - pad, y - pad, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            out[iy * w + ix] = p[(iy + pad) * pw + (ix + pad)];
+          }
+        }
+        const cands = [];
+        for (let gy = y - t; gy < y + h + t; gy++) {
+          for (let gx = x - t; gx < x + w + t; gx++) {
+            const c = p[(gy - (y - pad)) * pw + (gx - (x - pad))];
+            if (c === this.target && cMod(gx, this.interval) === 0 && cMod(gy, this.interval) === 0) {
+              cands.push([gx, gy]);
+            }
+          }
+        }
+        const thresh = Math.trunc(this.rate * 100);
+        for (let i = 0; i < cands.length; i++) {
+          const [gx, gy] = cands[i];
+          this.initChunkSeed(gx, gy);
+          const r = this.peek() % 100;
+          if (r >= thresh) continue;
+          let placed = false;
+          for (let sx = gx - t; sx <= gx + t && !placed; sx++) {
+            for (let sy = gy - t; sy <= gy + t; sy++) {
+              if (sx < x || sx >= x + w || sy < y || sy >= y + h) continue;
+              let ok = true;
+              for (let dx = -t; dx <= t && ok; dx++) {
+                for (let dy = -t; dy <= t; dy++) {
+                  if (p[(sy + dy - (y - pad)) * pw + (sx + dx - (x - pad))] !== this.target) {
+                    ok = false;
+                    break;
+                  }
+                }
+              }
+              if (ok) {
+                out[(sy - y) * w + (sx - x)] = this.replacement;
+                placed = true;
+                break;
+              }
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerExpandBorder extends GenLayer {
+      constructor(baseSeed, parent, target, mode) {
+        super(baseSeed, parent);
+        this.target = target;
+        this.mode = mode;
+      }
+
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            out[iy * w + ix] = p[(iy + 1) * pw + (ix + 1)];
+          }
+        }
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + 1) * pw + (ix + 1)];
+            if (c === this.target) continue;
+            if (this.mode === 1) {
+              if (p[(iy + 1) * pw + ix] === this.target ||
+                  p[iy * pw + (ix + 1)] === this.target ||
+                  p[iy * pw + ix] === this.target) {
+                out[iy * w + ix] = this.target;
+              }
+            } else if (this.mode === -1) {
+              if (p[(iy + 1) * pw + (ix + 2)] === this.target ||
+                  p[(iy + 2) * pw + (ix + 1)] === this.target ||
+                  p[(iy + 2) * pw + (ix + 2)] === this.target) {
+                out[iy * w + ix] = this.target;
+              }
+            } else {
+              let hit = false;
+              for (let dy = -1; dy <= 1 && !hit; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                  if (dx === 0 && dy === 0) continue;
+                  if (p[(iy + 1 + dy) * pw + (ix + 1 + dx)] === this.target) {
+                    hit = true;
+                    break;
+                  }
+                }
+              }
+              if (hit) out[iy * w + ix] = this.target;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerShore extends GenLayer {
+      static OCEAN_SET = new Set([0, 49, 50, 51, 52, 53, 54, 55]);
+      static SKIP_SET = new Set([0, 49, 50, 51, 52, 53, 54, 55, 18, 5, 4, 23]);
+
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + 1) * pw + ix + 1];
+            if (!LayerShore.SKIP_SET.has(c)) {
+              const u = p[iy * pw + ix + 1];
+              const d = p[(iy + 2) * pw + ix + 1];
+              const l = p[(iy + 1) * pw + ix];
+              const r = p[(iy + 1) * pw + ix + 2];
+              if (LayerShore.OCEAN_SET.has(u) || LayerShore.OCEAN_SET.has(d) ||
+                  LayerShore.OCEAN_SET.has(l) || LayerShore.OCEAN_SET.has(r)) {
+                out[iy * w + ix] = 19;
+              } else {
+                out[iy * w + ix] = c;
+              }
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerShoreVariants extends GenLayer {
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + 1) * pw + ix + 1];
+            const u = p[iy * pw + ix + 1];
+            const d = p[(iy + 2) * pw + ix + 1];
+            const l = p[(iy + 1) * pw + ix];
+            const r = p[(iy + 1) * pw + ix + 2];
+            if (c === 11) {
+              out[iy * w + ix] = (u && d && l && r) ? 11 : 12;
+            } else if (c === 4) {
+              out[iy * w + ix] = (u === 4 && d === 4 && l === 4 && r === 4) ? 4 : 20;
+            } else if (c === 23) {
+              const ul = p[iy * pw + ix];
+              const ur = p[iy * pw + ix + 2];
+              const dl = p[(iy + 2) * pw + ix];
+              const dr = p[(iy + 2) * pw + ix + 2];
+              out[iy * w + ix] = (u === 23 && d === 23 && l === 23 && r === 23 &&
+                ul === 23 && ur === 23 && dl === 23 && dr === 23) ? 23 : 24;
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerSwampJungleRiver extends GenLayer {
+      static SKIP = new Set([0, 49, 50, 51, 52, 53, 54, 55]);
+
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + 1) * pw + ix + 1];
+            if (c === 5 || c === 7 || c === 17) this.initChunkSeed(x + ix, y + iy);
+            if (LayerSwampJungleRiver.SKIP.has(c)) {
+              out[iy * w + ix] = c;
+            } else if (c === 5 && this.peek() % 6 === 0) {
+              out[iy * w + ix] = 18;
+            } else if ((c === 7 || c === 17) && (this.peek() & 7) === 0) {
+              out[iy * w + ix] = 18;
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerIslands extends GenLayer {
+      constructor(baseSeed, parent, target, replacements, thickness, interval, rate) {
+        super(baseSeed, parent);
+        this.target = target;
+        this.replacements = replacements;
+        this.thickness = thickness;
+        this.interval = interval;
+        this.rate = rate;
+      }
+
+      getInts(x, y, w, h) {
+        const t = this.thickness;
+        const pad = 2 * t;
+        const pw = w + 2 * pad, ph = h + 2 * pad;
+        const p = this.parent.getInts(x - pad, y - pad, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            out[iy * w + ix] = p[(iy + pad) * pw + (ix + pad)];
+          }
+        }
+        const cands = [];
+        for (let gy = y - t; gy < y + h + t; gy++) {
+          for (let gx = x - t; gx < x + w + t; gx++) {
+            const c = p[(gy - (y - pad)) * pw + (gx - (x - pad))];
+            if (c === this.target && cMod(gx, this.interval) === 0 && cMod(gy, this.interval) === 0) {
+              cands.push([gx, gy]);
+            }
+          }
+        }
+        const thresh = Math.trunc(this.rate * 100);
+        for (let i = 0; i < cands.length; i++) {
+          const [gx, gy] = cands[i];
+          this.initChunkSeed(gx, gy);
+          const r = this.peek() % 100;
+          if (r >= thresh) continue;
+          let placed = false;
+          for (let sx = gx - t; sx <= gx + t && !placed; sx++) {
+            for (let sy = gy - t; sy <= gy + t; sy++) {
+              if (sx < x || sx >= x + w || sy < y || sy >= y + h) continue;
+              let ok = true;
+              for (let d = -t; d <= t; d++) {
+                if (p[(sy + d - (y - pad)) * pw + (sx - (x - pad))] !== this.target ||
+                    p[(sy - (y - pad)) * pw + (sx + d - (x - pad))] !== this.target) {
+                  ok = false;
+                  break;
+                }
+              }
+              if (ok) {
+                const idx = this.nextInt(this.replacements.length);
+                out[(sy - y) * w + (sx - x)] = this.replacements[idx];
+                placed = true;
+                break;
+              }
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerExpandVector extends GenLayer {
+      constructor(baseSeed, parent, targets, mode) {
+        super(baseSeed, parent);
+        this.targets = new Set(targets);
+        this.mode = mode;
+      }
+
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            out[iy * w + ix] = p[(iy + 1) * pw + (ix + 1)];
+          }
+        }
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + 1) * pw + (ix + 1)];
+            if (this.targets.has(c)) continue;
+            let found = false;
+            for (let dy = -1; dy <= 1 && !found; dy++) {
+              for (let dx = -1; dx <= 1; dx++) {
+                if (dx === 0 && dy === 0) continue;
+                const n = p[(iy + 1 + dy) * pw + (ix + 1 + dx)];
+                if (this.targets.has(n)) {
+                  out[iy * w + ix] = n;
+                  found = true;
+                  break;
+                }
+              }
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerSnowFilter extends GenLayer {
+      static ICE_SET = new Set([8, 9, 56]);
+
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + 1) * pw + ix + 1];
+            if (c === 8) {
+              const u = p[iy * pw + ix + 1];
+              const d = p[(iy + 2) * pw + ix + 1];
+              const l = p[(iy + 1) * pw + ix];
+              const r = p[(iy + 1) * pw + ix + 2];
+              out[iy * w + ix] = (LayerSnowFilter.ICE_SET.has(u) && LayerSnowFilter.ICE_SET.has(d) &&
+                LayerSnowFilter.ICE_SET.has(l) && LayerSnowFilter.ICE_SET.has(r)) ? 8 : 56;
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerCluster extends GenLayer {
+      constructor(baseSeed, parent, targetSet, maxFactor, minFactor) {
+        super(baseSeed, parent);
+        this.targetSet = new Set(targetSet);
+        this.maxFactor = maxFactor;
+        this.minFactor = minFactor;
+      }
+
+      getInts(x, y, w, h) {
+        const m = this.maxFactor;
+        const pw = w + 2 * m, ph = h + 2 * m;
+        const p = this.parent.getInts(x - m, y - m, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            out[iy * w + ix] = p[(iy + m) * pw + (ix + m)];
+          }
+        }
+        for (let gy = y - m; gy < y + h + m; gy++) {
+          for (let gx = x - m; gx < x + w + m; gx++) {
+            const c = p[(gy - (y - m)) * pw + (gx - (x - m))];
+            if (!this.targetSet.has(c)) continue;
+            this.initChunkSeed(gx, gy);
+            const rad = (this.minFactor < this.maxFactor + 1)
+              ? this.minFactor + this.nextInt(this.maxFactor + 1 - this.minFactor)
+              : this.minFactor;
+            const d = this.peek() % 5;
+            let x0, x1, y0, y1;
+            if (d === 0) { x0 = gx; x1 = gx + rad; y0 = gy; y1 = gy + rad; }
+            else if (d === 1) { x0 = gx - rad; x1 = gx; y0 = gy; y1 = gy + rad; }
+            else if (d === 2) { x0 = gx; x1 = gx + rad; y0 = gy - rad; y1 = gy; }
+            else if (d === 3) { x0 = gx - rad; x1 = gx; y0 = gy - rad; y1 = gy; }
+            else { x0 = gx - rad; x1 = gx + rad; y0 = gy - rad; y1 = gy + rad; }
+            const fx0 = Math.max(x, x0), fx1 = Math.min(x + w - 1, x1);
+            const fy0 = Math.max(y, y0), fy1 = Math.min(y + h - 1, y1);
+            for (let fy = fy0; fy <= fy1; fy++) {
+              for (let fx = fx0; fx <= fx1; fx++) {
+                out[(fy - y) * w + (fx - x)] = c;
+              }
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerFrozenLakeInIce extends GenLayer {
+      constructor(baseSeed, parent, target, replacement, chance) {
+        super(baseSeed, parent);
+        this.target = target;
+        this.replacement = replacement;
+        this.chance = chance;
+      }
+
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          const gy = y + iy;
+          for (let ix = 0; ix < w; ix++) {
+            const gx = x + ix;
+            let c = p[(iy + 1) * pw + (ix + 1)];
+            this.initChunkSeed(gx, gy);
+            if ((this.peek() % 1000) <= this.chance && c === this.target) {
+              let ok = true;
+              for (let dy = -1; dy <= 1 && ok; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                  if (p[(iy + 1 + dy) * pw + (ix + 1 + dx)] !== this.target) {
+                    ok = false;
+                    break;
+                  }
+                }
+              }
+              if (ok) c = this.replacement;
+            }
+            out[iy * w + ix] = c;
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerShoreThickness extends GenLayer {
+      constructor(baseSeed, parent, target, shoreId, thickness) {
+        super(baseSeed, parent);
+        this.target = target;
+        this.shoreId = shoreId;
+        this.thickness = thickness;
+      }
+
+      getInts(x, y, w, h) {
+        const t = this.thickness;
+        const pw = w + 2 * t, ph = h + 2 * t;
+        const p = this.parent.getInts(x - t, y - t, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[(iy + t) * pw + (ix + t)];
+            if (c !== this.target) {
+              out[iy * w + ix] = c;
+              continue;
+            }
+            let allSame = true;
+            for (let dy = -t; dy <= t && allSame; dy++) {
+              for (let dx = -t; dx <= t; dx++) {
+                if (p[(iy + t + dy) * pw + (ix + t + dx)] !== this.target) {
+                  allSame = false;
+                  break;
+                }
+              }
+            }
+            out[iy * w + ix] = allSame ? this.target : this.shoreId;
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerBasinVariants extends GenLayer {
+      getInts(x, y, w, h) {
+        const p = this.parent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          const gy = cDivTrunc(y + iy, 8);
+          for (let ix = 0; ix < w; ix++) {
+            const gx = cDivTrunc(x + ix, 8);
+            const c = p[iy * w + ix];
+            if (c === 23) {
+              this.initChunkSeed(gx, gy);
+              const r = this.nextInt(3);
+              out[iy * w + ix] = r === 0 ? 25 : (r === 1 ? 26 : 23);
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerSmooth extends GenLayer {
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const l = p[(iy + 1) * pw + ix];
+            const r = p[(iy + 1) * pw + ix + 2];
+            const u = p[iy * pw + ix + 1];
+            const d = p[(iy + 2) * pw + ix + 1];
+            const c = p[(iy + 1) * pw + ix + 1];
+            if (l === r && u === d) {
+              if (l === u) { out[iy * w + ix] = l; continue; }
+              this.initChunkSeed(x + ix, y + iy);
+              out[iy * w + ix] = this.nextInt(2) === 0 ? l : u;
+            } else if (l === r) {
+              out[iy * w + ix] = l;
+            } else if (u === d) {
+              out[iy * w + ix] = u;
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerRiverInit extends GenLayer {
+      getInts(x, y, w, h) {
+        const p = this.parent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[iy * w + ix];
+            if (c > 0) this.initChunkSeed(x + ix, y + iy);
+            out[iy * w + ix] = c > 0 ? (this.nextInt(2) + 2) : 0;
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerRiver extends GenLayer {
+      getInts(x, y, w, h) {
+        const pw = w + 2, ph = h + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const l = p[(iy + 1) * pw + ix];
+            const r = p[(iy + 1) * pw + ix + 2];
+            const u = p[iy * pw + ix + 1];
+            const d = p[(iy + 2) * pw + ix + 1];
+            const c = p[(iy + 1) * pw + ix + 1];
+            if (c !== 0 && l !== 0 && r !== 0 && u !== 0 && d !== 0 &&
+                c === l && c === u && c === r && c === d) {
+              out[iy * w + ix] = -1;
+            } else {
+              out[iy * w + ix] = 18;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerRiverMix extends GenLayer {
+      static SKIP_BIOME = new Set([0, 49, 50, 51, 52, 53, 54, 55, 19]);
+      static NO_RIVER = new Set([2, 47, 48, 13, 8, 63, 9]);
+
+      constructor(baseSeed, biomeParent, riverParent) {
+        super(baseSeed, null);
+        this.biomeParent = biomeParent;
+        this.riverParent = riverParent;
+      }
+
+      initWorldGenSeed(seed64) {
+        this.biomeParent.initWorldGenSeed(seed64);
+        this.riverParent.initWorldGenSeed(seed64);
+        super.initWorldGenSeed(seed64);
+      }
+
+      getInts(x, y, w, h) {
+        const b = this.biomeParent.getInts(x, y, w, h);
+        const r = this.riverParent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        for (let i = 0; i < w * h; i++) {
+          const bi = b[i];
+          if (LayerRiverMix.SKIP_BIOME.has(bi)) {
+            out[i] = bi;
+          } else if (r[i] >= 0) {
+            if (LayerRiverMix.NO_RIVER.has(bi)) out[i] = bi;
+            else if (bi === 11 || bi === 12) out[i] = 12;
+            else out[i] = r[i];
+          } else {
+            out[i] = bi;
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerCanyonInit extends GenLayer {
+      getInts(x, y, w, h) {
+        const p = this.parent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const c = p[iy * w + ix];
+            if (c > 0) this.initChunkSeed(x + ix, y + iy);
+            out[iy * w + ix] = c > 0 ? (this.nextInt(15) + 1) : 0;
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerCanyon extends GenLayer {
+      static CANYON_SRC = new Set([3, 4, 5]);
+
+      getInts(x, y, w, h) {
+        const pw = w + 4, ph = h + 4;
+        const p = this.parent.getInts(x - 2, y - 2, pw, ph);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const l2 = p[(iy + 2) * pw + ix];
+            const r2 = p[(iy + 2) * pw + ix + 4];
+            const u2 = p[iy * pw + ix + 2];
+            const d2 = p[(iy + 4) * pw + ix + 2];
+            const c = p[(iy + 2) * pw + ix + 2];
+            if (c !== 0 && l2 !== 0 && r2 !== 0 && u2 !== 0 && d2 !== 0 &&
+                c === l2 && c === u2 && c === r2 && c === d2) {
+              out[iy * w + ix] = -1;
+            } else if (LayerCanyon.CANYON_SRC.has(l2) && LayerCanyon.CANYON_SRC.has(r2) &&
+                       LayerCanyon.CANYON_SRC.has(u2) && LayerCanyon.CANYON_SRC.has(d2) &&
+                       LayerCanyon.CANYON_SRC.has(c)) {
+              out[iy * w + ix] = 64;
+            } else {
+              out[iy * w + ix] = 0;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerRoadCanyonMix extends GenLayer {
+      static SKIP_BIOME = new Set([0, 49, 50, 51, 52, 53, 54, 55, 19, 18]);
+      static NO_CANYON = new Set([63, 9, 10, 47, 48, 61]);
+
+      constructor(baseSeed, biomeParent, canyonParent) {
+        super(baseSeed, null);
+        this.biomeParent = biomeParent;
+        this.canyonParent = canyonParent;
+      }
+
+      initWorldGenSeed(seed64) {
+        this.biomeParent.initWorldGenSeed(seed64);
+        this.canyonParent.initWorldGenSeed(seed64);
+        super.initWorldGenSeed(seed64);
+      }
+
+      getInts(x, y, w, h) {
+        const b = this.biomeParent.getInts(x, y, w, h);
+        const c = this.canyonParent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        for (let i = 0; i < w * h; i++) {
+          const bi = b[i];
+          const ci = c[i];
+          if (LayerRoadCanyonMix.SKIP_BIOME.has(bi)) {
+            out[i] = bi;
+          } else if (ci > 0) {
+            if (LayerRoadCanyonMix.NO_CANYON.has(bi)) out[i] = bi;
+            else if (bi === 11 || bi === 12) out[i] = 12;
+            else out[i] = ci;
+          } else {
+            out[i] = bi;
+          }
+        }
+        for (let iy = 1; iy < h - 1; iy++) {
+          for (let ix = 1; ix < w - 1; ix++) {
+            if (out[iy * w + ix] === 64) {
+              for (let dy = -1; dy <= 1; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                  if (dx === 0 && dy === 0) continue;
+                  const idx = (iy + dy) * w + (ix + dx);
+                  if (out[idx] !== 64 && out[idx] !== 65) {
+                    out[idx] = 65;
+                  }
+                }
+              }
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerVoronoiZoom extends GenLayer {
+      getInts(x, y, w, h) {
+        const x0 = x - 2, y0 = y - 2;
+        const px = x0 >> 2, py = y0 >> 2;
+        const pw = (w >> 2) + 2, ph = (h >> 2) + 2;
+        const p = this.parent.getInts(px, py, pw, ph);
+        const tw = (pw - 1) << 2, th = (ph - 1) << 2;
+        const tmp = new Int32Array(tw * th);
+        for (let iy = 0; iy < ph - 1; iy++) {
+          let a = p[iy * pw];
+          let b = p[(iy + 1) * pw];
+          for (let ix = 0; ix < pw - 1; ix++) {
+            const c = p[iy * pw + ix + 1];
+            const d = p[(iy + 1) * pw + ix + 1];
+            this.initChunkSeed((ix + px) << 2, (iy + py) << 2);
+            const d1x = (this.nextInt(1024) / 1024.0 - 0.5) * 3.6;
+            const d1y = (this.nextInt(1024) / 1024.0 - 0.5) * 3.6;
+            this.initChunkSeed((ix + px + 1) << 2, (iy + py) << 2);
+            const d2x = (this.nextInt(1024) / 1024.0 - 0.5) * 3.6 + 4.0;
+            const d2y = (this.nextInt(1024) / 1024.0 - 0.5) * 3.6;
+            this.initChunkSeed((ix + px) << 2, (iy + py + 1) << 2);
+            const d3x = (this.nextInt(1024) / 1024.0 - 0.5) * 3.6;
+            const d3y = (this.nextInt(1024) / 1024.0 - 0.5) * 3.6 + 4.0;
+            this.initChunkSeed((ix + px + 1) << 2, (iy + py + 1) << 2);
+            const d4x = (this.nextInt(1024) / 1024.0 - 0.5) * 3.6 + 4.0;
+            const d4y = (this.nextInt(1024) / 1024.0 - 0.5) * 3.6 + 4.0;
+            for (let dy = 0; dy < 4; dy++) {
+              for (let dx = 0; dx < 4; dx++) {
+                const dist1 = (dy - d1y) * (dy - d1y) + (dx - d1x) * (dx - d1x);
+                const dist2 = (dy - d2y) * (dy - d2y) + (dx - d2x) * (dx - d2x);
+                const dist3 = (dy - d3y) * (dy - d3y) + (dx - d3x) * (dx - d3x);
+                const dist4 = (dy - d4y) * (dy - d4y) + (dx - d4x) * (dx - d4x);
+                let val;
+                if (dist1 < dist2 && dist1 < dist3 && dist1 < dist4) val = a;
+                else if (dist2 < dist1 && dist2 < dist3 && dist2 < dist4) val = c;
+                else if (dist3 < dist1 && dist3 < dist2 && dist3 < dist4) val = b;
+                else val = d;
+                tmp[((iy << 2) + dy) * tw + ((ix << 2) + dx)] = val;
+              }
+            }
+            a = c;
+            b = d;
+          }
+        }
+        const out = new Int32Array(w * h);
+        const ox = x0 & 3, oy = y0 & 3;
+        for (let iy = 0; iy < h; iy++) {
+          const src = (iy + oy) * tw + ox;
+          out.set(tmp.subarray(src, src + w), iy * w);
+        }
+        return out;
+      }
+    }
+
+    function buildOverworldLayers(worldSeed64, param4 = 1) {
+      let l = new LayerIsland(1);
+      l = new LayerFuzzyZoom(2000, l);
+      l = new LayerAddIsland(1, l, 1);
+      l = new LayerZoom(2001, l);
+      l = new LayerAddIsland(2, l, 1);
+      l = new LayerAddSnowIce(2, l, 3);
+      l = new LayerZoomPriority(2002, l, [8]);
+      const lHeatIceSrc = l;
+      l = new LayerPassThrough(3, l);
+      l = new LayerAddIsland(3, l, 0);
+      l = new LayerZoomPriority(2003, l, [8]);
+      l = new LayerAddIsland(4, l, 1);
+      const lBase = new LayerAddMushroom(5, l);
+
+      const biomeSize = param4 === 3 ? 6 : 4;
+      let lBiome = LayerZoom.magnify(1000, lBase, 0);
+      lBiome = new LayerBiome(200, lBiome);
+      lBiome = new LayerZoomPriority(1000, lBiome, [8]);
+      lBiome = new LayerZoomPriority(1001, lBiome, [8]);
+      const lHills = new LayerHills(1000, lBiome);
+
+      let lCanyon = new LayerCanyonInit(100, lBase);
+      lCanyon = LayerZoom.magnify(1000, lCanyon, biomeSize + 2);
+      lCanyon = new LayerCanyon(1, lCanyon);
+      lCanyon = new LayerSmooth(1000, lCanyon);
+
+      let lRiver = new LayerRiverInit(100, lBase);
+      lRiver = LayerZoom.magnify(1000, lRiver, biomeSize + 2);
+      lRiver = new LayerRiver(1, lRiver);
+      lRiver = new LayerSmooth(1000, lRiver);
+
+      let cur = new LayerGridPlace(1000, lHills, 0, 49, 2, 3, 0.7);
+      cur = new LayerExpandBorder(1000, cur, 49, 0);
+      cur = new LayerExpandBorder(1000, cur, 49, 1);
+      cur = new LayerShore(1000, cur);
+      cur = new LayerGridPlace(1000, cur, 2, 47, 4, 1, 0.6);
+
+      for (let i = 0; i < biomeSize; i++) {
+        if (i === 0) {
+          cur = new LayerZoomPriority(1000, cur, [47, 2, 49]);
+          cur = new LayerExpandBorder(1000, cur, 47, 1);
+          cur = new LayerAddIsland(3, cur, 1);
+          cur = new LayerIslands(1000, cur, 49, [50, 52, 54], 4, 10, 0.5);
+          cur = new LayerExpandVector(1000, cur, [50, 52, 54], 0);
+          cur = new LayerSnowFilter(1000, cur);
+          cur = new LayerCluster(1000, cur, [56], 2, 1);
+          cur = new LayerFrozenLakeInIce(1000, cur, 8, 63, 1);
+          cur = new LayerCluster(1000, cur, [63], 1, 1);
+        } else {
+          cur = new LayerZoom(1000 + i, cur);
+          if (i === 1) {
+            cur = new LayerShoreVariants(1000, cur);
+            cur = new LayerSwampJungleRiver(1000, cur);
+            cur = new LayerIslands(1000, cur, 49, [50, 52, 54], 4, 10, 0.5);
+            cur = new LayerShoreThickness(1000, cur, 50, 51, 2);
+            cur = new LayerShoreThickness(1000, cur, 52, 53, 2);
+            cur = new LayerShoreThickness(1000, cur, 54, 55, 2);
+          } else if (i === 2) {
+            cur = new LayerShoreThickness(1000, cur, 47, 48, 4);
+          }
+        }
+      }
+
+      cur = new LayerBasinVariants(1000, cur);
+      const lRiverMix = new LayerRiverMix(100, new LayerSmooth(1000, cur), lRiver);
+      const lRoadMix = new LayerRoadCanyonMix(100, new LayerSmooth(1000, lRiverMix), lCanyon);
+      const lVoronoi = new LayerVoronoiZoom(10, lRoadMix);
+
+      lHeatIceSrc.initWorldGenSeed(worldSeed64);
+      lVoronoi.initWorldGenSeed(worldSeed64);
+      return { lVoronoi, lRoadMix, lHeatIceSrc };
+    }
+
+    // =========================================================================
+    // HORAS
+    // =========================================================================
+    class LayerHorasBiome extends GenLayer {
+      constructor(seed) { super(seed, null); }
+      getInts(x, y, w, h) {
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            this.initChunkSeed(x + ix, y + iy);
+            out[iy * w + ix] = this.nextInt(2) === 0 ? 32 : 33;
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerHorasAirLandSub extends GenLayer {
+      constructor(seed, parent) { super(seed, parent); }
+      getInts(x, y, w, h) {
+        const p = this.parent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        const limit = (w - 1) * (h - 1);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const idx = iy * w + ix;
+            this.initChunkSeed(x + ix, y + iy);
+            const v = p[idx];
+            if (v === 33) {
+              out[idx] = 33;
+            } else {
+              out[idx] = 32;
+              if (v === 32 && this.nextInt(4) === 0) {
+                if (idx < limit) out[idx] = 33;
+                if (idx + 1 < limit) out[idx + 1] = 33;
+                if (idx + 2 < limit) out[idx + 2] = 33;
+              }
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerHorasHills extends GenLayer {
+      constructor(seed, parent) { super(seed, parent); }
+      getInts(x, y, w, h) {
+        const p = this.parent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const idx = iy * w + ix;
+            const c = p[idx];
+            this.initChunkSeed(x + ix, y + iy);
+            let res = c;
+            if (c === 27) {
+              if (this.nextInt(4) === 0) res = 29;
+              else if (this.nextInt(2) === 0) res = 28;
+              else if (this.nextInt(2) === 0) res = 30;
+              else if (this.nextInt(5) === 0) res = 30;
+              else if (this.nextInt(6) === 0) res = 29;
+            } else if (c === 32) {
+              if (this.nextInt(2) === 0) res = 30;
+              else if (this.nextInt(5) === 0) res = 30;
+              else if (this.nextInt(6) === 0) res = 29;
+            } else if (c === 33) {
+              res = 34;
+              if (this.nextInt(4) === 0) res = 34;
+              else if (this.nextInt(5) === 0) res = 35;
+              else if (this.nextInt(5) === 0) res = 36;
+              else if (this.nextInt(4) === 0) res = 37;
+            }
+            out[idx] = res;
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerHorasAirlandEdge extends GenLayer {
+      constructor(seed, parent) { super(seed, parent); }
+      getInts(x, y, w, h) {
+        const pw = w + 2;
+        const p = this.parent.getInts(x - 1, y - 1, pw, h + 2);
+        const out = new Int32Array(w * h);
+        const isAir = v => v >= 33 && v <= 37;
+        for (let iy = 0; iy < h; iy++) {
+          for (let ix = 0; ix < w; ix++) {
+            const pi = (iy + 1) * pw + (ix + 1);
+            const c = p[pi];
+            if (isAir(c)) {
+              const up = p[pi - pw], dn = p[pi + pw], lt = p[pi - 1], rt = p[pi + 1];
+              out[iy * w + ix] = (isAir(up) && isAir(dn) && isAir(lt) && isAir(rt)) ? c : 38;
+            } else {
+              out[iy * w + ix] = c;
+            }
+          }
+        }
+        return out;
+      }
+    }
+
+    class LayerHorasSurfaceBiome extends GenLayer {
+      constructor(seed, parent) { super(seed, parent); }
+      getInts(x, y, w, h) {
+        const p = this.parent.getInts(x, y, w, h);
+        const out = new Int32Array(w * h);
+        for (let i = 0; i < w * h; i++) {
+          out[i] = 27;
+        }
+        return out;
+      }
+    }
+
+    function buildHorasSurfaceLayers(worldSeed64) {
+      let l = new LayerIsland(1);
+      l = new LayerFuzzyZoom(2000, l);
+      l = new LayerAddIsland(1, l, 0);
+      l = new LayerZoom(2001, l);
+      l = new LayerAddIsland(2, l, 0);
+      l = new LayerZoom(2002, l);
+      l = new LayerAddIsland(3, l, 0);
+      l = new LayerZoom(2003, l);
+      l = new LayerAddIsland(4, l, 0);
+      l = LayerZoom.magnify(1000, l, 2);
+      l = new LayerHorasSurfaceBiome(200, l);
+      l = LayerZoom.magnify(1000, l, 2);
+      l = new LayerHorasHills(1000, l);
+      l = new LayerZoom(1000, l);
+      const lRoadMix = new LayerSmooth(1000, l);
+      const lVoronoi = new LayerVoronoiZoom(10, lRoadMix);
+      lVoronoi.initWorldGenSeed(worldSeed64);
+      return { lVoronoi, lRoadMix, lHeatIceSrc: null };
+    }
+
+    function buildHorasLayers(worldSeed64) {
+      let l = new LayerHorasBiome(200);
+      for (let i = 0; i < 4; i++) {
+        l = new LayerZoom(1000 + i, l);
+      }
+      l = new LayerHorasAirLandSub(1000, l);
+      l = LayerZoom.magnify(1000, l, 4);
+      l = new LayerHorasHills(1000, l);
+      const lRoadMix = new LayerHorasAirlandEdge(1000, l);
+      const lVoronoi = new LayerVoronoiZoom(10, new LayerZoom(1000, lRoadMix));
+      lVoronoi.initWorldGenSeed(worldSeed64);
+      return { lVoronoi, lRoadMix, lHeatIceSrc: null };
+    }
+
+    // Snowy Mountain
+    const ICE_TRIGGER_SET = new Set([8, 56, 63, 9]);
+
+    function getHeatIceChunks(lHeatIceSrc, cxMin, czMin, cxMax, czMax) {
+      const hx0 = Math.floor((cxMin * 4) / 128) - 2;
+      const hz0 = Math.floor((czMin * 4) / 128) - 2;
+      const hx1 = Math.floor((cxMax * 4) / 128) + 2;
+      const hz1 = Math.floor((czMax * 4) / 128) + 2;
+      const w = hx1 - hx0 + 1;
+      const h = hz1 - hz0 + 1;
+      const p = lHeatIceSrc.getInts(hx0, hz0, w, h);
+      const pts = [];
+      for (let iy = 0; iy < h - 1; iy++) {
+        for (let ix = 0; ix < w - 1; ix++) {
+          if (p[iy * w + ix] === 8 && p[iy * w + ix + 1] === 8 &&
+              p[(iy + 1) * w + ix] === 8 && p[(iy + 1) * w + ix + 1] === 8) {
+            const ptx = (hx0 + ix + 0.5) * 128.0;
+            const ptz = (hz0 + iy + 0.5) * 128.0;
+            pts.push({
+              sx: Math.trunc(ptx / 4.0),
+              sz: Math.trunc(ptz / 4.0)
+            });
+          }
+        }
+      }
+      return pts;
+    }
+
+    function sampleIceBregCell(sx, sz, cellX, cellZ) {
+      const scale = 4;
+      const wCells = 32 * scale;
+      const hCells = 32 * scale;
+      const lx = cellX - sx * scale;
+      const lz = cellZ - sz * scale;
+      if (lx < 0 || lx >= wCells || lz < 0 || lz >= hCells) return 66;
+      const cx = wCells * 0.5;
+      const cz = hCells * 0.5;
+      const dx = lx - cx;
+      const dz = lz - cz;
+      return (dx * dx + dz * dz <= 64.0) ? 57 : 61;
+    }
+
+    // =========================================================================
+    // 2B. OVERLAYS & LANDMARKS
+    // =========================================================================
+    const OCEAN_AND_OASIS_SET = new Set([0, 9, 47, 48, 49]);
+
+    function getVolcanoRegions(worldSeed64, cxMin, czMin, cxMax, czMax, lHeatIceSrc = null) {
+      const gx0 = Math.floor(cxMin / 32) - 1;
+      const gz0 = Math.floor(czMin / 32) - 1;
+      const gx1 = Math.floor(cxMax / 32) + 1;
+      const gz1 = Math.floor(czMax / 32) + 1;
+      const excludedByIce = new Set();
+      if (lHeatIceSrc) {
+        const hx0 = gx0 - 4, hz0 = gz0 - 4;
+        const hx1 = gx1 + 4, hz1 = gz1 + 4;
+        const hw = hx1 - hx0 + 2, hh = hz1 - hz0 + 2;
+        const hp = lHeatIceSrc.getInts(hx0, hz0, hw, hh);
+        for (let iy = 0; iy < hh - 1; iy++) {
+          for (let ix = 0; ix < hw - 1; ix++) {
+            if (hp[iy * hw + ix] === 8 && hp[iy * hw + ix + 1] === 8 &&
+                hp[(iy + 1) * hw + ix] === 8 && hp[(iy + 1) * hw + ix + 1] === 8) {
+              const ptx = (hx0 + ix + 0.5) * 128.0;
+              const ptz = (hz0 + iy + 0.5) * 128.0;
+              const minGx = (Math.floor(Math.floor((ptx / 4) / 32) / 2) - 1) * 2;
+              const minGz = (Math.floor(Math.floor((ptz / 4) / 32) / 2) - 1) * 2;
+              const maxGx = (Math.trunc(Math.floor((ptx / 4 + 32) / 32) / 2) + 1 + 1) * 2;
+              const maxGz = (Math.trunc(Math.floor((ptz / 4 + 32) / 32) / 2) + 1 + 1) * 2;
+              for (let egZ = minGz; egZ < maxGz; egZ += 2) {
+                for (let egX = minGx; egX < maxGx; egX += 2) {
+                  excludedByIce.add(`${egX},${egZ}`);
+                }
+              }
+            }
+          }
+        }
+      }
+      const rng = new GenLayer(2048);
+      rng.initWorldGenSeed(worldSeed64);
+      const regions = [];
+      for (let gz = gz0; gz <= gz1; gz++) {
+        for (let gx = gx0; gx <= gx1; gx++) {
+          if ((gx & 1) !== 0 || (gz & 1) !== 0) continue; // step = 2
+          if (excludedByIce.has(`${gx},${gz}`)) continue; // Pre-check 1 (spawnPoints / IceBreg)
+          const cx0 = gx * 32, cz0 = gz * 32;
+          if ((cx0 >= -288 && cx0 < 288 && cz0 >= -288 && cz0 < 288) ||
+              (cx0 >= 1760 && cx0 < 2336 && cz0 >= -288 && cz0 < 288) ||
+              (cx0 >= -2336 && cx0 < -1760 && cz0 >= -288 && cz0 < 288) ||
+              (cx0 >= -288 && cx0 < 288 && cz0 >= 1760 && cz0 < 2336) ||
+              (cx0 >= -288 && cx0 < 288 && cz0 >= -2336 && cz0 < -1760)) continue;
+          let hit = false;
+          for (let dy = 0; dy < 2 && !hit; dy++) {
+            for (let dx = 0; dx < 2; dx++) {
+              rng.initChunkSeed(gx + dx, gz + dy);
+              if (rng.nextInt(10) === 0) { hit = true; break; }
+            }
+          }
+          if (hit) {
+            rng.initChunkSeed(gx, gz);
+            const centerBx = gx * 512 + 256;
+            const centerBz = gz * 512 + 256;
+            const hasAltar = rng.nextInt(100) < 75;
+            const startAng = rng.nextInt(360);
+            const fissures = [];
+            let ang = startAng;
+            while (ang - startAng < 320) {
+              fissures.push((ang % 360) * Math.PI / 180);
+              ang += 45 + rng.nextInt(55);
+            }
+            regions.push({
+              gx, gz,
+              sx: gx * 32,
+              sz: gz * 32,
+              centerBx,
+              centerBz,
+              hasAltar,
+              fissures
+            });
+          }
+        }
+      }
+      return regions;
+    }
+
+    function sampleVolcanoCell(reg, cellX, cellZ, worldSeed64) {
+      const scale = 4;
+      const half = 64; // edi = 64 cells (256 blocks)
+      const cxCell = reg.sx * scale + half;
+      const czCell = reg.sz * scale + half;
+      const dx = cellX - cxCell;
+      const dz = cellZ - czCell;
+      const r2 = dx * dx + dz * dz;
+      if (r2 > half * half) return 66;
+      const r = Math.sqrt(r2);
+      const h = Math.sin(dx * 0.21 + reg.gx * 1.7) * Math.cos(dz * 0.21 + reg.gz * 2.3) * 4.5;
+      const rn = r + h;
+
+      // Crater / Altar (46) at center
+      if (rn <= 10.5) {
+        return reg.hasAltar ? 46 : 42;
+      }
+      if (rn > 10.5 && rn < 52) {
+        const theta = Math.atan2(dz, dx);
+        for (let i = 0; i < reg.fissures.length; i++) {
+          let dTheta = Math.abs(theta - reg.fissures[i]);
+          if (dTheta > Math.PI) dTheta = Math.PI * 2 - dTheta;
+          if (dTheta * r < 2.2) return 44;
+        }
+      }
+      // Main Volcano cone (42)
+      if (rn <= 34.0) return 42;
+      // Rim / Outer slope (45)
+      if (rn <= 48.0) return 45;
+      // Foothills (43)
+      if (rn <= 60.0) return 43;
+      return 66;
+    }
+
+    function splitmixInit(seed64) {
+      let z = (BigInt(seed64) + 0x9E3779B97F4A7C15n) & MASK64;
+      z = ((z ^ (BigInt.asIntN(64, z) >> 30n)) * 0xBF58476D1CE4E5B9n) & MASK64;
+      z = ((z ^ (BigInt.asIntN(64, z) >> 27n)) * 0x94D049BB133111EBn) & MASK64;
+      return (z ^ (BigInt.asIntN(64, z) >> 31n)) & MASK48;
+    }
+
+    class RandomGen {
+      constructor(seed64) {
+        const s = splitmixInit(seed64);          // 48 bit, tách thành 2 nửa 24 bit
+        this.hi = Number(s >> 24n);
+        this.lo = Number(s & 0xFFFFFFn);
+      }
+      get(n) {
+        // s = (s * 0x5DEECE66D + 0xB) mod 2^48, a = 1502 * 2^24 + 15525485
+        const p0 = this.lo * 15525485 + 11;
+        const lo = p0 % 16777216;
+        const hi = (this.hi * 15525485 + this.lo * 1502 + Math.floor(p0 / 16777216)) % 16777216;
+        this.lo = lo;
+        this.hi = hi;
+        return (hi * 256 + (lo >>> 16)) % n;     // (s >> 16) & 0xFFFFFFFF
+      }
+    }
+
+    function findSpawnPoint(lRoadMix, rngSeed64, validSet) {
+      const rng = new RandomGen(rngSeed64);
+      const half = 800;
+      const x0 = -half >> 2, z0 = -half >> 2;
+      const x1 = half >> 2, z1 = half >> 2;
+      const w = x1 - x0 + 1, h = z1 - z0 + 1;
+      const p = lRoadMix.getInts(x0, z0, w, h);
+      let count = 0, rx = 0, rz = 0, found = false;
+      for (let dz = 0; dz < h; dz++) {
+        for (let dx = 0; dx < w; dx++) {
+          if (validSet.has(p[dz * w + dx])) {
+            if (rng.get(count + 1) === 0) {
+              rx = (x0 + dx) << 2;
+              rz = (z0 + dz) << 2;
+              found = true;
+              count++;
+            }
+          }
+        }
+      }
+      if (!found) return { found: false, bx: 0, bz: 0, bid: 0 };
+      const bid = lRoadMix.getInts(rx >> 2, rz >> 2, 1, 1)[0];
+      return { found: true, bx: rx, bz: rz, bid };
+    }
+
+    function createEngine() {
+      let layers = null, seed = 0n, planet = 'mira', horasLayer = 'air';
+
+      function makeTile(tx, tz, snow, volc) {
+        const N = 64, cellX0 = tx * N, cellZ0 = tz * N;
+        const cells = layers.lRoadMix.getInts(cellX0, cellZ0, N, N);
+        if (planet === 'horas') {
+          return { cells: Uint8Array.from(cells), oasis: [] };
+        }
+
+        // Ốc đảo: lấy luôn từ dữ liệu ô, khỏi sinh lại cả vùng lần thứ hai
+        const oasis = [];
+        for (let lz = 0; lz < N; lz += 2) {
+          for (let lx = 0; lx < N; lx += 2) {
+            const b = cells[lz * N + lx];
+            if (b !== 47 && b !== 48) continue;
+            const bx = (cellX0 + lx) * 4 + 2, bz = (cellZ0 + lz) * 4 + 2;
+            if (!oasis.some(p => (p.bx - bx) ** 2 + (p.bz - bz) ** 2 < 4096)) oasis.push({ bx, bz });
+          }
+        }
+
+        const cxMin = tx * 16, czMin = tz * 16, cxMax = cxMin + 15, czMax = czMin + 15;
+        const overlay = (reg, sample) => {
+          if (reg.sx + 32 <= cxMin || reg.sx > cxMax || reg.sz + 32 <= czMin || reg.sz > czMax) return;
+          const xStart = Math.max(0, reg.sx * 4 - cellX0), xEnd = Math.min(N, (reg.sx + 32) * 4 - cellX0);
+          const zStart = Math.max(0, reg.sz * 4 - cellZ0), zEnd = Math.min(N, (reg.sz + 32) * 4 - cellZ0);
+          for (let lz = zStart; lz < zEnd; lz++) {
+            for (let lx = xStart; lx < xEnd; lx++) {
+              const v = sample(lx, lz);
+              if (v !== 66) cells[lz * N + lx] = v;
+            }
+          }
+        };
+
+        if (snow) {
+          const snowRegs = getHeatIceChunks(layers.lHeatIceSrc, cxMin, czMin, cxMax, czMax);
+          if (snowRegs.length > 0) {
+            const pad = 4, pw = N + pad * 2;
+            const basePadded = layers.lRoadMix.getInts(cellX0 - pad, cellZ0 - pad, pw, pw);
+            for (const reg of snowRegs) {
+              overlay(reg, (lx, lz) => {
+                for (let dz = -pad; dz <= pad; dz++) {
+                  const row = (lz + pad + dz) * pw + (lx + pad);
+                  for (let dx = -pad; dx <= pad; dx++) {
+                    if (ICE_TRIGGER_SET.has(basePadded[row + dx])) {
+                      return sampleIceBregCell(reg.sx, reg.sz, cellX0 + lx, cellZ0 + lz);
+                    }
+                  }
+                }
+                return 66;
+              });
+            }
+          }
+        }
+        if (volc) {
+          for (const reg of getVolcanoRegions(seed, cxMin, czMin, cxMax, czMax, layers.lHeatIceSrc)) {
+            overlay(reg, (lx, lz) => sampleVolcanoCell(reg, cellX0 + lx, cellZ0 + lz, seed));
+          }
+        }
+        return { cells: Uint8Array.from(cells), oasis };
+      }
+
+
+      // ---------- Đảo Bay (xấp xỉ) ----------
+      function makePerlin3D(rngState) {
+        let s = rngState & 0xFFFFFFFFFFFFn;
+        const nextRand = () => {
+          s = (s * 0x5DEECE66Dn + 0xBn) & 0xFFFFFFFFFFFFn;
+          return Number((s >> 17n) & 0x7FFFFFFFn) / 2147483648.0;
+        };
+        const p = new Uint8Array(512);
+        const perm = new Uint8Array(256);
+        for (let i = 0; i < 256; i++) perm[i] = i;
+        for (let i = 255; i > 0; i--) {
+          const j = Math.floor(nextRand() * (i + 1));
+          const tmp = perm[i]; perm[i] = perm[j]; perm[j] = tmp;
+        }
+        for (let i = 0; i < 512; i++) p[i] = perm[i & 255];
+        const ox = nextRand() * 256, oy = nextRand() * 256, oz = nextRand() * 256;
+        const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+        const lerp = (a, b, t) => a + t * (b - a);
+        const grad = (hash, x, y, z) => {
+          const h = hash & 15;
+          const u = h < 8 ? x : y;
+          const v = h < 4 ? y : (h === 12 || h === 14 ? x : z);
+          return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+        };
+        return (x, y, z) => {
+          x += ox; y += oy; z += oz;
+          const xi = Math.floor(x) & 255, yi = Math.floor(y) & 255, zi = Math.floor(z) & 255;
+          const xf = x - Math.floor(x), yf = y - Math.floor(y), zf = z - Math.floor(z);
+          const u = fade(xf), v = fade(yf), w = fade(zf);
+          const a = p[xi] + yi, aa = p[a] + zi, ab = p[a + 1] + zi;
+          const b = p[xi + 1] + yi, ba = p[b] + zi, bb = p[b + 1] + zi;
+          return lerp(
+            lerp(
+              lerp(grad(p[aa], xf, yf, zf), grad(p[ba], xf - 1, yf, zf), u),
+              lerp(grad(p[ab], xf, yf - 1, zf), grad(p[bb], xf - 1, yf - 1, zf), u),
+              v
+            ),
+            lerp(
+              lerp(grad(p[aa + 1], xf, yf, zf - 1), grad(p[ba + 1], xf - 1, yf, zf - 1), u),
+              lerp(grad(p[ab + 1], xf, yf - 1, zf - 1), grad(p[bb + 1], xf - 1, yf - 1, zf - 1), u),
+              v
+            ),
+            w
+          );
+        };
+      }
+
+      function makeOctaves3D(baseSeed, count) {
+        const octs = [];
+        for (let i = 0; i < count; i++) {
+          octs.push(makePerlin3D(baseSeed ^ BigInt((i + 1) * 0x9E3779B1)));
+        }
+        return (x, y, z, sx, sy, sz) => {
+          let total = 0, freq = 1;
+          for (let i = 0; i < octs.length; i++) {
+            total += octs[i](x * sx * freq, y * sy * freq, z * sz * freq) / freq;
+            freq *= 0.5;
+          }
+          return total;
+        };
+      }
+
+      const AIR_YCURVE = new Float32Array(17);
+      for (let y = 0; y < 17; y++) {
+        let yc = 2.0 * Math.sin(y * 180.0 * 6.0 / 17.0 * 0.01745329);
+        const dist = y > 8 ? (16 - y) : y;
+        if (dist < 4) {
+          const f = 4 - dist;
+          yc -= f * f * f * 10.0;
+        }
+        AIR_YCURVE[y] = yc;
+      }
+
+      let airNoise = null;
+      function ensureAirNoise() {
+        if (airNoise && airNoise.seed === seed) return airNoise;
+        const s0 = splitmixInit(seed);
+        airNoise = {
+          seed,
+          nA: makeOctaves3D(s0 ^ 0x1111n, 3),
+          nB: makeOctaves3D(s0 ^ 0x2222n, 3),
+          nM: makeOctaves3D(s0 ^ 0x3333n, 2)
+        };
+        return airNoise;
+      }
+
+      function sampleAirTile(tx, tz) {
+        const an = ensureAirNoise();
+        const out = new Uint8Array(256); // 16x16 chunk trong tile
+        const sA_x = 0.025, sA_y = 0.075, sM_x = 0.008, sM_y = 0.032;
+        for (let kz = 0; kz < 16; kz++) {
+          const gz = tz * 16 + kz;
+          for (let kx = 0; kx < 16; kx++) {
+            const gx = tx * 16 + kx;
+            let minD = 999;
+            for (let y = 4; y <= 12; y++) {
+              const a = an.nA(gx, y, gz, sA_x, sA_y, sA_x) * 8.0;
+              const b = an.nB(gx, y, gz, sA_x, sA_y, sA_x) * 8.0;
+              const m = an.nM(gx, y, gz, sM_x, sM_y, sM_x) * 10.0;
+              const t = (m / 10.0 + 1.0) * 0.5;
+              let d = t < 0 ? a : (t > 1 ? b : a + (b - a) * t);
+              d -= AIR_YCURVE[y];
+              if (y > 13) {
+                const f = (y - 13) / 3.0;
+                d = d * (1 - f) - 10.0 * f;
+              }
+              if (d < minD) minD = d;
+            }
+            if (minD <= -5.0) {
+              out[kz * 16 + kx] = Math.min(255, Math.max(1, Math.round((-minD - 5.0) * 28 + 80)));
+            }
+          }
+        }
+        return out;
+      }
+
+      function exactBiome(m) {
+        const { bx, bz } = m;
+        if (planet === 'horas') {
+          if (m.voronoi) return layers.lVoronoi.getInts(bx, bz, 1, 1)[0];
+          return layers.lRoadMix.getInts(bx >> 2, bz >> 2, 1, 1)[0];
+        }
+        const cx = bx >> 4, cz = bz >> 4;
+        const inside = r => cx >= r.sx && cx < r.sx + 32 && cz >= r.sz && cz < r.sz + 32;
+        if (m.snow) {
+          for (const r of getHeatIceChunks(layers.lHeatIceSrc, cx, cz, cx, cz)) {
+            if (!inside(r)) continue;
+            const g = layers.lRoadMix.getInts((bx >> 2) - 4, (bz >> 2) - 4, 9, 9);
+            if (g.some(v => ICE_TRIGGER_SET.has(v))) {
+              const v = sampleIceBregCell(r.sx, r.sz, bx >> 2, bz >> 2);
+              if (v !== 66) return v;
+            }
+          }
+        }
+        if (m.volc) {
+          for (const r of getVolcanoRegions(seed, cx, cz, cx, cz, layers.lHeatIceSrc)) {
+            if (!inside(r)) continue;
+            const v = sampleVolcanoCell(r, bx >> 2, bz >> 2, seed);
+            if (v !== 66) return v;
+          }
+        }
+        if (m.voronoi) return layers.lVoronoi.getInts(bx, bz, 1, 1)[0];
+        return layers.lRoadMix.getInts(bx >> 2, bz >> 2, 1, 1)[0];
+      }
+
+      function findNearest(m) {
+        const { ox, oz, target } = m;
+        if (target === 'struct:god_temple') {
+          return { found: true, bx: -10, bz: 0, d2: (-10 - ox) ** 2 + (0 - oz) ** 2 };
+        }
+        if (target === 'zone:air_island') {
+          const tx0 = Math.floor(ox / 256), tz0 = Math.floor(oz / 256);
+          let best = null;
+          const checkAirTile = (tx, tz) => {
+            const xMin = tx * 256, xMax = xMin + 255;
+            const zMin = tz * 256, zMax = zMin + 255;
+            const dxMin = ox < xMin ? xMin - ox : (ox > xMax ? ox - xMax : 0);
+            const dzMin = oz < zMin ? zMin - oz : (oz > zMax ? oz - zMax : 0);
+            if (best && (dxMin * dxMin + dzMin * dzMin) >= best.d2) return;
+            const air = sampleAirTile(tx, tz);
+            for (let kz = 0; kz < 16; kz++) {
+              for (let kx = 0; kx < 16; kx++) {
+                if (!air[kz * 16 + kx]) continue;
+                const bx = xMin + kx * 16 + 8;
+                const bz = zMin + kz * 16 + 8;
+                const d2 = (bx - ox) ** 2 + (bz - oz) ** 2;
+                if (!best || d2 < best.d2) best = { found: true, bx, bz, d2 };
+              }
+            }
+          };
+          checkAirTile(tx0, tz0);
+          for (let ring = 1; ring <= 16; ring++) {
+            for (let d = -ring; d <= ring; d++) {
+              checkAirTile(tx0 + d, tz0 - ring);
+              checkAirTile(tx0 + d, tz0 + ring);
+            }
+            for (let d = -ring + 1; d <= ring - 1; d++) {
+              checkAirTile(tx0 - ring, tz0 + d);
+              checkAirTile(tx0 + ring, tz0 + d);
+            }
+            if (best) {
+              const ringMinDist = (ring - 1) * 256;
+              if (ringMinDist * ringMinDist >= best.d2) return best;
+            }
+          }
+          return best || { found: false };
+        }
+        const cx0 = ox >> 4, cz0 = oz >> 4;
+        if (target === 'struct:snowy') {
+          for (const rad of [256, 512]) {
+            const pts = getHeatIceChunks(layers.lHeatIceSrc, cx0 - rad, cz0 - rad, cx0 + rad, cz0 + rad);
+            let best = null;
+            for (const p of pts) {
+              const bx = (p.sx + 16) * 16, bz = (p.sz + 16) * 16;
+              const d2 = (bx - ox) ** 2 + (bz - oz) ** 2;
+              if (!best || d2 < best.d2) best = { found: true, bx, bz, d2 };
+            }
+            if (best) return best;
+          }
+          return { found: false };
+        }
+        if (target === 'struct:volcano' || target === 'struct:volcano_altar') {
+          const needAltar = target === 'struct:volcano_altar';
+          for (const rad of [256, 512]) {
+            const regs = getVolcanoRegions(seed, cx0 - rad, cz0 - rad, cx0 + rad, cz0 + rad, layers.lHeatIceSrc);
+            let best = null;
+            for (const r of regs) {
+              if (needAltar && !r.hasAltar) continue;
+              const d2 = (r.centerBx - ox) ** 2 + (r.centerBz - oz) ** 2;
+              if (!best || d2 < best.d2) best = { found: true, bx: r.centerBx, bz: r.centerBz, d2 };
+            }
+            if (best) return best;
+          }
+          return { found: false };
+        }
+
+        // Tile-based spiral search for biomes, oasis, and RNG structure zones
+        let matchFn = null, needSnow = false, needVolc = false, needOut400 = false;
+        if (target === 'struct:oasis') {
+          matchFn = (b) => b === 47 || b === 48;
+        } else if (target === 'zone:fishing_village') {
+          matchFn = (b) => b === 19; needOut400 = true;
+        } else if (target === 'zone:treasure') {
+          matchFn = (b) => b === 50 || b === 51; needOut400 = true;
+        } else if (target === 'zone:pirate_ship') {
+          matchFn = (b) => b === 52 || b === 53; needOut400 = true;
+        } else if (target === 'zone:pirate_hut') {
+          matchFn = (b) => b === 54 || b === 55; needOut400 = true;
+        } else if (target === 'zone:ocean_monument') {
+          matchFn = (b) => b === 49; needOut400 = true;
+        } else if (target === 'zone:snow_village') {
+          matchFn = (b) => b === 61; needSnow = true;
+        } else if (target === 'zone:ice_altar') {
+          matchFn = (b) => (b >= 57 && b <= 60) || b === 62; needSnow = true;
+        } else if (target === 'zone:oasis_struct') {
+          matchFn = (b) => b === 47 || b === 48;
+        } else if (target === 'zone:island_temple') {
+          matchFn = (b) => b === 50 || b === 51; needOut400 = true;
+        } else if (target === 'zone:shipwreck') {
+          matchFn = (b) => b === 49;
+        } else if (target === 'zone:desert_village') {
+          matchFn = (b) => b === 2 || b === 18 || b === 47 || b === 48;
+        } else if (target.startsWith('biome:')) {
+          const bid = Number(target.slice(6));
+          matchFn = (b) => b === bid;
+          needSnow = bid >= 57 && bid <= 62;
+          needVolc = bid >= 42 && bid <= 46;
+        }
+        if (!matchFn) return { found: false };
+
+        const tx0 = Math.floor(ox / 256), tz0 = Math.floor(oz / 256);
+        let best = null;
+        const maxRing = 20; // +/- 5120 blocks
+        // Các biome 42–46 và 57–62 chỉ do lớp phủ Núi Lửa / Núi Tuyết tạo ra,
+        // nên chỉ cần quét những ô nằm trong vùng của chúng.
+        let onlyTiles = null;
+        const bidT = target.startsWith('biome:') ? Number(target.slice(6)) : -1;
+        const overlayOnly = needVolc && bidT >= 42 && bidT <= 46 ? 'volc'
+          : (needSnow && ((bidT >= 57 && bidT <= 62) || target === 'zone:snow_village' || target === 'zone:ice_altar') ? 'snow' : null);
+        if (overlayOnly) {
+          onlyTiles = new Set();
+          const R = (maxRing + 2) * 16;
+          const rx0 = tx0 * 16 - R, rz0 = tz0 * 16 - R, rx1 = tx0 * 16 + R, rz1 = tz0 * 16 + R;
+          const regs = overlayOnly === 'volc'
+            ? getVolcanoRegions(seed, rx0, rz0, rx1, rz1, layers.lHeatIceSrc)
+            : getHeatIceChunks(layers.lHeatIceSrc, rx0, rz0, rx1, rz1);
+          for (const r of regs) {
+            for (let a = Math.floor(r.sx / 16); a <= Math.floor((r.sx + 31) / 16); a++) {
+              for (let b = Math.floor(r.sz / 16); b <= Math.floor((r.sz + 31) / 16); b++) onlyTiles.add(a + ',' + b);
+            }
+          }
+        }
+        const checkTile = (tx, tz) => {
+          if (onlyTiles && !onlyTiles.has(tx + ',' + tz)) return;
+          const xMin = tx * 256, xMax = xMin + 255;
+          const zMin = tz * 256, zMax = zMin + 255;
+          const dxMin = ox < xMin ? xMin - ox : (ox > xMax ? ox - xMax : 0);
+          const dzMin = oz < zMin ? zMin - oz : (oz > zMax ? oz - zMax : 0);
+          if (best && (dxMin * dxMin + dzMin * dzMin) >= best.d2) return;
+          const { cells } = makeTile(tx, tz, needSnow, needVolc);
+          const cellX0 = tx * 64, cellZ0 = tz * 64;
+          for (let lz = 0; lz < 64; lz++) {
+            for (let lx = 0; lx < 64; lx++) {
+              const b = cells[lz * 64 + lx];
+              if (!matchFn(b)) continue;
+              const bx = (cellX0 + lx) * 4 + 2;
+              const bz = (cellZ0 + lz) * 4 + 2;
+              if (needOut400 && (bx * bx + bz * bz < 160000)) continue;
+              const d2 = (bx - ox) * (bx - ox) + (bz - oz) * (bz - oz);
+              if (!best || d2 < best.d2) best = { found: true, bx, bz, d2, bid: b };
+            }
+          }
+        };
+
+        for (let ring = 0; ring <= maxRing; ring++) {
+          if (ring === 0) {
+            checkTile(tx0, tz0);
+          } else {
+            for (let tx = tx0 - ring; tx <= tx0 + ring; tx++) {
+              checkTile(tx, tz0 - ring);
+              checkTile(tx, tz0 + ring);
+            }
+            for (let tz = tz0 - ring + 1; tz <= tz0 + ring - 1; tz++) {
+              checkTile(tx0 - ring, tz);
+              checkTile(tx0 + ring, tz);
+            }
+          }
+          if (best && best.d2 <= (ring * 256) * (ring * 256)) break;
+        }
+        return best || { found: false };
+      }
+
+      return function handle(m) {
+        if (m.type === 'init') {
+          seed = BigInt(m.seed);
+          planet = m.planet === 'horas' ? 'horas' : 'mira';
+          horasLayer = m.horasLayer === 'surface' ? 'surface' : 'air';
+          layers = planet === 'horas'
+            ? (horasLayer === 'surface' ? buildHorasSurfaceLayers(seed) : buildHorasLayers(seed))
+            : buildOverworldLayers(seed, m.param4);
+          return null;
+        }
+        const res = { type: m.type, gen: m.gen, id: m.id };
+        if (m.type === 'tile') {
+          Object.assign(res, { key: m.key }, makeTile(m.tx, m.tz, m.snow, m.volc));
+          if (m.air && planet === 'mira') res.air = sampleAirTile(m.tx, m.tz);
+        } else if (m.type === 'exact') {
+          res.bid = exactBiome(m);
+        } else if (m.type === 'nearest') {
+          Object.assign(res, findNearest(m));
+        } else if (m.type === 'spawn') {
+          if (planet === 'horas') {
+            Object.assign(res, { found: false });
+            return res;
+          }
+          const raw = BigInt(m.rawSeed);
+          const rawLo = raw & 0xFFFFFFFFn;
+          const rawHi = (raw >> 32n) & 0xFFFFFFFFn;
+          const rngSeed = ((rawHi << 12n) ^ rawLo) & MASK64;
+          const valid = m.mode === 'creative'
+            ? new Set([1, 3, 6, 23, 8, 56])
+            : new Set([1, 3, 6, 23]);
+          Object.assign(res, findSpawnPoint(layers.lRoadMix, rngSeed, valid));
+        } else if (m.type === 'markers') {
+          const [x0, z0, x1, z1] = m.rect;
+          res.key = m.key;
+          res.snowy = (planet === 'mira' && m.snow) ? getHeatIceChunks(layers.lHeatIceSrc, x0 - 32, z0 - 32, x1 + 32, z1 + 32) : [];
+          res.volcano = (planet === 'mira' && m.volc) ? getVolcanoRegions(seed, x0 - 32, z0 - 32, x1 + 32, z1 + 32, layers.lHeatIceSrc) : [];
+        }
+        return res;
+      };
+    }
+
+    if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
+      const handle = createEngine();
+      self.onmessage = (e) => {
+        const res = handle(e.data);
+        if (res) self.postMessage(res);
+      };
+    }
+
+  </script>
+  <script>
+    // =========================================================================
+    // 3. BẢN ĐỒ: BỘ NHỚ ĐỆM Ô, HÀNG ĐỢI TẢI VÀ VẼ
+    // =========================================================================
+    const TILE_BLOCKS = 256, TILE_CELLS = 64;
+    const $ = (id) => document.getElementById(id);
+    const setText = (id, v) => { const el = $(id); const s = String(v); if (el.textContent !== s) el.textContent = s; };
+    const lowEnd = (navigator.hardwareConcurrency || 2) <= 4 || (navigator.deviceMemory || 8) <= 4;
+
+    const state = {
+      seedStr: 'A5ARGPBN6', rawSeed64: 0n, xformSeed64: 0n, gen: 0,
+      gameMode: 'survival', spawn: null, showSpawn: true,
+      centerX: 0, centerZ: 0, pxPerBlock: 0.75,
+      showChunkGrid: true, showRegionGrid: false, showSnowyMtn: true, showVolcano: true,
+      planet: 'mira', horasLayer: 'air',
+      showOasis: true, showRngZones: false, showAirIsland: false,
+      useVoronoi: true, highlightBiome: null, pin: null,
+      tiles: new Map(),
+      markers: { key: '', snowy: [], volcano: [] },
+      vw: 800, vh: 600
+    };
+
+    const canvas = $('mapCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const mapContainer = $('mapContainer');
+
+    // ---------- Worker (tính toán ở luồng phụ để giao diện không bị đơ) ----------
+    let workers = [], qworker = null, nextId = 1;
+    const pending = new Map();   // id -> callback cho truy vấn ghim / rê chuột
+    let tileQueue = [], markerJob = null, markerBusy = false;
+
+    function localWorker() {      // dự phòng khi trình duyệt chặn Worker
+      const handle = createEngine();
+      const w = { busy: false, onmessage: null };
+      w.postMessage = (m) => setTimeout(() => {
+        const res = handle(m);
+        if (res) w.onmessage({ data: res });
+      }, 0);
+      w.terminate = () => {};
+      return w;
+    }
+
+    function startWorkers(forceLocal) {
+      workers.forEach(w => w.terminate());
+      if (qworker && !workers.includes(qworker)) qworker.terminate();
+      workers = [];
+      qworker = null;
+      try {
+        if (forceLocal) throw new Error('local');
+        const url = URL.createObjectURL(new Blob([$('engine').textContent], { type: 'text/javascript' }));
+        const count = lowEnd ? 1 : Math.min(3, navigator.hardwareConcurrency - 2);
+        for (let i = 0; i < count; i++) {
+          const w = new Worker(url);
+          w.onerror = () => { startWorkers(true); rebuildWorld(); };
+          workers.push(w);
+        }
+        qworker = new Worker(url);
+        qworker.onerror = () => { startWorkers(true); rebuildWorld(); };
+      } catch (err) {
+        workers = [localWorker()];
+        qworker = workers[0];
+      }
+      allWorkers().forEach(w => { w.busy = false; w.onmessage = (e) => onResult(w, e.data); });
+    }
+    const allWorkers = () => (workers.includes(qworker) ? workers : workers.concat(qworker));
+
+    function onResult(w, res) {
+      if (res.type === 'tile' || res.type === 'markers') w.busy = false;
+      if (res.type === 'markers') markerBusy = false;
+      if (res.gen === state.gen) {
+        if (res.type === 'tile') {
+          state.tiles.set(res.key, { cells: res.cells, oasis: res.oasis, air: res.air || null, canvas: null, colorKey: '' });
+          scheduleRender();
+        } else if (res.type === 'markers') {
+          state.markers = res;
+          scheduleRender();
+        } else if (res.type === 'exact') {
+          const cb = pending.get(res.id);
+          pending.delete(res.id);
+          if (cb) cb(res.bid);
+        } else if (res.type === 'nearest') {
+          const cb = pending.get(res.id);
+          pending.delete(res.id);
+          if (cb) cb(res);
+        } else if (res.type === 'spawn') {
+          const cb = pending.get(res.id);
+          pending.delete(res.id);
+          if (cb) cb(res);
+        }
+      }
+      pump();
+    }
+
+    // Mỗi worker chỉ nhận 1 việc một lúc, nên khi kéo bản đồ đi chỗ khác thì không tính thừa
+    function pump() {
+      for (const w of workers) {
+        if (w.busy) continue;
+        if (markerJob && !markerBusy) {
+          w.busy = true; markerBusy = true;
+          w.postMessage(markerJob);
+          markerJob = null;
+          continue;
+        }
+        let job = tileQueue.shift();
+        while (job && (state.tiles.has(job.key) || workers.some(o => o.busy && o.key === job.key))) job = tileQueue.shift();
+        if (!job) break;
+        w.busy = true; w.key = job.key;
+        w.postMessage(job);
+      }
+    }
+
+    function queryBiome(bx, bz, cb) {
+      const id = nextId++;
+      pending.set(id, cb);
+      qworker.postMessage({
+        type: 'exact', id, gen: state.gen, bx, bz,
+        snow: state.showSnowyMtn, volc: state.showVolcano, voronoi: state.useVoronoi
+      });
+    }
+
+    function queryNearest(ox, oz, target, cb) {
+      const id = nextId++;
+      pending.set(id, cb);
+      qworker.postMessage({ type: 'nearest', id, gen: state.gen, ox, oz, target });
+    }
+
+    function querySpawn(centerOnSpawn = false) {
+      const id = nextId++;
+      const gen = state.gen;
+      pending.set(id, (res) => {
+        if (gen !== state.gen) return;
+        state.spawn = res && res.found ? res : null;
+        if (centerOnSpawn && state.spawn) {
+          state.centerX = state.spawn.bx;
+          state.centerZ = state.spawn.bz;
+        }
+        scheduleRender();
+      });
+      qworker.postMessage({
+        type: 'spawn', id, gen,
+        rawSeed: state.rawSeed64.toString(),
+        mode: state.gameMode
+      });
+    }
+
+    function resetNearestUI() {
+      const btn = $('findNearestBtn');
+      if (btn.disabled) { btn.disabled = false; btn.textContent = 'Tìm'; $('nearestResult').classList.add('hidden'); }
+    }
+
+    function rebuildWorld() {
+      state.seedStr = $('seedInput').value || '1';
+      state.gameMode = $('gameModeSelect').value || 'survival';
+      const param4 = Number($('worldSizeSelect').value) || 1;
+      state.rawSeed64 = seedFromString(state.seedStr);
+      state.xformSeed64 = wsXform(state.rawSeed64);
+      state.gen++;
+      state.spawn = null;
+      state.tiles.clear();
+      state.markers = { key: '', snowy: [], volcano: [] };
+      pending.clear();
+      hoverBusy = false;
+      tileQueue = []; markerJob = null;
+      resetNearestUI();
+      allWorkers().forEach(w => { w.key = ''; w.postMessage({ type: 'init', seed: state.xformSeed64.toString(), param4, planet: state.planet, horasLayer: state.horasLayer }); });
+
+      if (state.planet === 'mira') {
+        querySpawn(true);
+      } else {
+        state.centerX = 0; state.centerZ = 0;
+      }
+      if (state.pin) updatePinInfo(state.pin.bx, state.pin.bz);
+      scheduleRender();
+    }
+
+    // Tô màu lại từ dữ liệu đã có: lọc biome không cần sinh bản đồ lại
+    let sharedImg = null, shared32 = null, palKey = '', palCache = null;
+    function getPalette(colorKey, hl, rngMode) {
+      if (palKey === colorKey) return palCache;
+      const pal = new Uint32Array(256), px = new Uint8ClampedArray(4), px32 = new Uint32Array(px.buffer);
+      for (let bid = 0; bid < 256; bid++) {
+        const rgb = BIOME_RGB[bid] || [255, 0, 255];
+        const eligible = bid === 19 || bid === 49 || (bid >= 50 && bid <= 55) || (bid >= 57 && bid <= 62);
+        const f = hl !== null ? (bid === hl ? 1 : 0.22) : (rngMode && !eligible ? 0.24 : 1);
+        px[0] = rgb[0] * f; px[1] = rgb[1] * f; px[2] = rgb[2] * f; px[3] = 255;
+        pal[bid] = px32[0];
+      }
+      palKey = colorKey; palCache = pal;
+      return pal;
+    }
+    function paintTile(tile) {
+      const hl = state.highlightBiome;
+      const rngMode = state.showRngZones && hl === null;
+      const colorKey = hl !== null ? 'h' + hl : (rngMode ? 'rng' : 'all');
+      if (tile.colorKey === colorKey) return tile.canvas;
+      if (!tile.canvas) {
+        tile.canvas = document.createElement('canvas');
+        tile.canvas.width = tile.canvas.height = TILE_CELLS;
+      }
+      const octx = tile.canvas.getContext('2d');
+      const pal = getPalette(colorKey, hl, rngMode);
+      if (!sharedImg) { sharedImg = octx.createImageData(TILE_CELLS, TILE_CELLS); shared32 = new Uint32Array(sharedImg.data.buffer); }
+      const cells = tile.cells;
+      for (let i = 0; i < cells.length; i++) shared32[i] = pal[cells[i]];
+      octx.putImageData(sharedImg, 0, 0);
+      tile.colorKey = colorKey;
+      return tile.canvas;
+    }
+
+    function resizeCanvas() {
+      const rect = mapContainer.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, lowEnd ? 1 : 1.5);
+      state.vw = rect.width;
+      state.vh = rect.height;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      scheduleRender();
+    }
+
+    let rafId = 0;
+    function scheduleRender() {
+      if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; render(); });
+    }
+
+    function drawGrid(step, style, width, left, right, top, bottom) {
+      const { vw, vh, pxPerBlock: ppb, centerX, centerZ } = state;
+      ctx.strokeStyle = style;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      for (let x = Math.floor(left / step) * step; x <= right; x += step) {
+        const px = Math.round((x - centerX) * ppb + vw / 2) + 0.5;
+        ctx.moveTo(px, 0); ctx.lineTo(px, vh);
+      }
+      for (let z = Math.floor(top / step) * step; z <= bottom; z += step) {
+        const py = Math.round((z - centerZ) * ppb + vh / 2) + 0.5;
+        ctx.moveTo(0, py); ctx.lineTo(vw, py);
+      }
+      ctx.stroke();
+    }
+
+    function drawMarker(bx, bz, fill, stroke, symbol, radius = 10) {
+      const px = (bx - state.centerX) * state.pxPerBlock + state.vw / 2;
+      const py = (bz - state.centerZ) * state.pxPerBlock + state.vh / 2;
+      if (px < -24 || px > state.vw + 24 || py < -24 || py > state.vh + 24) return;
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.arc(px, py, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (!symbol) return;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(symbol, px, py + 0.5);
+    }
+
+    function paintAir(g, air, ppb, cw) {
+      for (let kz = 0; kz < 16; kz++) {
+        for (let kx = 0; kx < 16; kx++) {
+          const v = air[kz * 16 + kx];
+          if (!v) continue;
+          const rx = Math.floor(kx * 16 * ppb);
+          const rz = Math.floor(kz * 16 * ppb);
+          const t = v / 255;
+          // Tím-hồng sáng nổi bật trên cả biển xanh và đất liền
+          const r = Math.round(192 + 58 * t);
+          const gg = Math.round(132 + 108 * t);
+          g.fillStyle = `rgba(${r},${gg},255,0.90)`;
+          g.fillRect(rx, rz, cw, cw);
+          // Viền đậm ở cạnh đảo cho dễ nhìn khi thu nhỏ
+          g.fillStyle = '#4c1d95';
+          const ew = Math.max(1, Math.min(2, Math.floor(cw * 0.22)));
+          if (kz === 0 || !air[(kz - 1) * 16 + kx]) g.fillRect(rx, rz, cw, ew);
+          if (kz === 15 || !air[(kz + 1) * 16 + kx]) g.fillRect(rx, rz + cw - ew, cw, ew);
+          if (kx === 0 || !air[kz * 16 + kx - 1]) g.fillRect(rx, rz, ew, cw);
+          if (kx === 15 || !air[kz * 16 + kx + 1]) g.fillRect(rx + cw - ew, rz, ew, cw);
+        }
+      }
+    }
+
+    function drawAir(tile, dx, dz, ppb) {
+      const cw = Math.max(2, Math.ceil(16 * ppb));
+      const W = Math.floor(15 * 16 * ppb) + cw;
+      if (W > 1100) {                         // zoom rất lớn: vẽ thẳng, khỏi tốn bộ nhớ
+        ctx.save(); ctx.translate(dx, dz); paintAir(ctx, tile.air, ppb, cw); ctx.restore();
+        return;
+      }
+      if (tile.airPpb !== ppb) {
+        if (!tile.airCanvas) tile.airCanvas = document.createElement('canvas');
+        tile.airCanvas.width = tile.airCanvas.height = W;
+        paintAir(tile.airCanvas.getContext('2d'), tile.air, ppb, cw);
+        tile.airPpb = ppb;
+      }
+      ctx.drawImage(tile.airCanvas, dx, dz);
+    }
+
+    function render() {
+      if (!state.gen) return;
+      const { vw, vh, pxPerBlock: ppb, centerX, centerZ } = state;
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, vw, vh);
+      ctx.imageSmoothingEnabled = false;
+
+      const left = centerX - vw / (2 * ppb), right = centerX + vw / (2 * ppb);
+      const top = centerZ - vh / (2 * ppb), bottom = centerZ + vh / (2 * ppb);
+      const tx0 = Math.floor(left / TILE_BLOCKS), tx1 = Math.floor(right / TILE_BLOCKS);
+      const tz0 = Math.floor(top / TILE_BLOCKS), tz1 = Math.floor(bottom / TILE_BLOCKS);
+      const flags = `${state.planet}|${state.horasLayer}|${state.showSnowyMtn ? 1 : 0}${state.showVolcano ? 1 : 0}${state.showAirIsland ? 1 : 0}`;
+      const size = Math.ceil(TILE_BLOCKS * ppb);
+      const missing = [], oasis = [];
+      let total = 0;
+
+      for (let tz = tz0; tz <= tz1; tz++) {
+        for (let tx = tx0; tx <= tx1; tx++) {
+          total++;
+          const key = `${tx},${tz},${flags}`;
+          const tile = state.tiles.get(key);
+          if (!tile) {
+            const d = ((tx + 0.5) * TILE_BLOCKS - centerX) ** 2 + ((tz + 0.5) * TILE_BLOCKS - centerZ) ** 2;
+            missing.push({ type: 'tile', key, tx, tz, d, gen: state.gen, snow: state.planet === 'mira' && state.showSnowyMtn, volc: state.planet === 'mira' && state.showVolcano, air: state.planet === 'mira' && state.showAirIsland });
+            continue;
+          }
+          // đưa ô đang xem về cuối hàng để không bị xoá khỏi bộ nhớ đệm
+          state.tiles.delete(key);
+          state.tiles.set(key, tile);
+          const dx = Math.floor((tx * TILE_BLOCKS - centerX) * ppb + vw / 2);
+          const dz = Math.floor((tz * TILE_BLOCKS - centerZ) * ppb + vh / 2);
+          ctx.drawImage(paintTile(tile), dx, dz, size, size);
+          if (state.planet === 'mira' && state.showAirIsland && tile.air) drawAir(tile, dx, dz, ppb);
+          for (const p of tile.oasis) oasis.push(p);
+        }
+      }
+      const limit = Math.max(lowEnd ? 600 : 1500, Math.ceil(total * 1.3));
+      while (state.tiles.size > limit) state.tiles.delete(state.tiles.keys().next().value);
+
+      tileQueue = missing.sort((a, b) => a.d - b.d);
+      const banner = $('loadingBanner');
+      banner.classList.toggle('hidden', !missing.length);
+      if (missing.length) setText('loadingBanner', `Đang tải ${total - missing.length}/${total} ô…`);
+      $('seedInfoBadge').classList.toggle('hidden', !missing.length && state.highlightBiome === null);
+
+      if (state.showChunkGrid && ppb >= 0.35) drawGrid(16, 'rgba(15, 23, 42, 0.28)', 1, left, right, top, bottom);
+      if (state.showRegionGrid) drawGrid(512, 'rgba(248, 250, 252, 0.35)', 1.5, left, right, top, bottom);
+
+      const ox = -centerX * ppb + vw / 2, oz = -centerZ * ppb + vh / 2;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(ox - 8, oz); ctx.lineTo(ox + 8, oz);
+      ctx.moveTo(ox, oz - 8); ctx.lineTo(ox, oz + 8);
+      ctx.stroke();
+
+      // Điểm đánh dấu: chỉ tính lại khi khung nhìn sang vùng 256 khối khác
+      const rect = [
+        Math.floor(Math.floor(left / 16) / 16) * 16 - 16, Math.floor(Math.floor(top / 16) / 16) * 16 - 16,
+        Math.ceil(Math.ceil(right / 16) / 16) * 16 + 16, Math.ceil(Math.ceil(bottom / 16) / 16) * 16 + 16
+      ];
+      const mKey = `${rect}|${state.showSnowyMtn}|${state.showVolcano}`;
+      if (state.markers.key !== mKey) {
+        markerJob = { type: 'markers', key: mKey, gen: state.gen, rect,
+          snow: state.showSnowyMtn, volc: state.showVolcano };
+      }
+      const m = state.markers;
+
+      if (state.showSnowyMtn) {
+        for (const p of m.snowy) drawMarker((p.sx + 16) * 16, (p.sz + 16) * 16, '#0f172a', '#38bdf8', '▲');
+      }
+      setText('snowyMtnCount', state.showSnowyMtn ? m.snowy.length : 'Ẩn');
+      if (state.showVolcano) {
+        for (const r of m.volcano) drawMarker(r.centerBx, r.centerBz, '#450a0a', r.hasAltar ? '#f97316' : '#ef4444', r.hasAltar ? '🔥' : '⛰');
+      }
+      setText('volcanoCount', state.showVolcano ? m.volcano.length : 'Ẩn');
+      if (state.showOasis) {
+        const merged = [], buckets = new Map();   // gộp ốc đảo cách nhau < 64 khối
+        for (const p of oasis) {
+          const gx = Math.floor(p.bx / 64), gz = Math.floor(p.bz / 64);
+          let near = false;
+          for (let i = gx - 1; i <= gx + 1 && !near; i++) {
+            for (let j = gz - 1; j <= gz + 1 && !near; j++) {
+              near = (buckets.get(i + ',' + j) || []).some(q => (q.bx - p.bx) ** 2 + (q.bz - p.bz) ** 2 < 4096);
+            }
+          }
+          if (near) continue;
+          const k = gx + ',' + gz;
+          if (!buckets.has(k)) buckets.set(k, []);
+          buckets.get(k).push(p);
+          merged.push(p);
+        }
+        for (const p of merged) drawMarker(p.bx, p.bz, '#1a2e05', '#84cc16', '🌴', 9);
+        setText('oasisCount', merged.length);
+      } else {
+        setText('oasisCount', 'Ẩn');
+      }
+
+      if (state.showSpawn && state.spawn && state.spawn.found) {
+        const sp = state.spawn;
+        const sx = (sp.bx - centerX) * ppb + vw / 2;
+        const sz = (sp.bz - centerZ) * ppb + vh / 2;
+        drawMarker(sp.bx, sp.bz, '#451a03', '#fbbf24', '⚑', 11);
+        ctx.save();
+        ctx.font = '700 11px system-ui, sans-serif';
+        const modeTxt = state.gameMode === 'creative' ? 'Dev' : 'Sinh tồn';
+        const lbl = `Spawn (${modeTxt}): ${sp.bx}, ${sp.bz}`;
+        const tw = ctx.measureText(lbl).width;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.fillRect(sx - tw / 2 - 5, sz - 28, tw + 10, 16);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(sx - tw / 2 - 5, sz - 28, tw + 10, 16);
+        ctx.fillStyle = '#fde68a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lbl, sx, sz - 20);
+        ctx.restore();
+      }
+
+      if (state.showRngZones) {
+        const rPx = 400 * ppb;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.75)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.arc(ox, oz, rPx, 0, Math.PI * 2);
+        ctx.stroke();
+        if (rPx >= 45) {
+          ctx.font = '600 10px system-ui, sans-serif';
+          const lbl = 'Vùng cấm 25 chunk (400 block từ tâm 0,0): Làng Chài / Kho báu / Rạn san hô';
+          const tw = ctx.measureText(lbl).width;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+          ctx.fillRect(ox - tw / 2 - 4, oz - rPx - 16, tw + 8, 14);
+          ctx.fillStyle = '#67e8f9';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lbl, ox, oz - rPx - 9);
+        }
+        ctx.restore();
+      }
+
+      if (state.pin) drawMarker(state.pin.bx, state.pin.bz, '#ef4444', '#ffffff', '', 7);
+
+      let chosen = 32, best = Infinity;
+      for (const b of [4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]) {
+        const px = b * ppb;
+        if (px >= 32 && px <= 128 && Math.abs(px - 76) < best) { best = Math.abs(px - 76); chosen = b; }
+      }
+      const barW = `${Math.max(24, Math.min(132, Math.round(chosen * ppb)))}px`;
+      if ($('scaleBarLine').style.width !== barW) $('scaleBarLine').style.width = barW;
+      setText('scaleBarText', `${chosen} blocks`);
+      setText('zoomLabel', `${ppb.toFixed(2)}x`);
+      setText('nearestOriginLabel', state.pin ? `Từ ghim (${state.pin.bx}, ${state.pin.bz})` : `Từ tâm (${Math.round(centerX)}, ${Math.round(centerZ)})`);
+      pump();
+    }
+
+    // =========================================================================
+    // 4. UI INTERACTIONS, LEGEND & INSPECTOR
+    // =========================================================================
+    function renderLegend(filterText = '') {
+      const list = document.getElementById('biomeLegendList');
+      const q = filterText.trim().toLowerCase();
+      list.innerHTML = '';
+
+      const entries = Object.entries(BIOMES)
+        .map(([id, info]) => ({ id: Number(id), ...info }))
+        .filter(b => (state.planet === 'horas' ? b.dim === 'horas' : b.dim !== 'horas'))
+        .sort((a, b) => a.id - b.id);
+
+      for (const b of entries) {
+        if (q && !b.name.toLowerCase().includes(q) && !String(b.id).includes(q) && !b.group.toLowerCase().includes(q)) {
+          continue;
+        }
+        const active = state.highlightBiome === b.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left text-xs border ${
+          active
+            ? 'bg-emerald-950/80 border-emerald-500 text-white'
+            : 'bg-slate-800/40 hover:bg-slate-800 border-transparent text-slate-300'
+        }`;
+        btn.innerHTML = `
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-3.5 h-3.5 rounded shrink-0 border border-white/20" style="background:${b.color}"></span>
+            <span class="truncate font-medium">${b.name}</span>
+          </span>
+
+        `;
+        btn.addEventListener('click', () => {
+          state.highlightBiome = (state.highlightBiome === b.id) ? null : b.id;
+          updateFilterUI();
+          renderLegend(document.getElementById('biomeSearchInput').value);
+          scheduleRender();
+        });
+        list.appendChild(btn);
+      }
+    }
+
+    function updateFilterUI() {
+      const clearBtn = document.getElementById('clearFilterBtn');
+      const banner = document.getElementById('filterBanner');
+      if (state.highlightBiome !== null) {
+        clearBtn.classList.remove('hidden');
+        banner.classList.remove('hidden');
+        document.getElementById('filterBiomeName').textContent =
+          BIOMES[state.highlightBiome]?.name || 'Không rõ';
+      } else {
+        clearBtn.classList.add('hidden');
+        banner.classList.add('hidden');
+      }
+      const lb = document.getElementById('loadingBanner');
+      document.getElementById('seedInfoBadge').classList.toggle('hidden', lb.classList.contains('hidden') && banner.classList.contains('hidden'));
+    }
+
+    function updatePinInfo(bx, bz) {
+      state.pin = { bx, bz };
+      $('clearPinBtn').classList.remove('hidden');
+      scheduleRender();
+      queryBiome(bx, bz, (bid) => {
+        if (state.pin && state.pin.bx === bx && state.pin.bz === bz) showPinCard(bx, bz, bid);
+      });
+    }
+
+    function showPinCard(bx, bz, bid) {
+      const info = BIOMES[bid] || { name: `Biome #${bid}`, color: '#94a3b8', group: 'Khác' };
+      const cx = bx >> 4, cz = bz >> 4;
+      document.getElementById('pinCard').innerHTML = `
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-4 h-4 rounded border border-white/30 shrink-0" style="background:${info.color}"></span>
+          <span class="font-bold text-white text-sm">${info.name}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-y-1 text-[11px] text-slate-300">
+          <div>Tọa độ: <span class="font-mono text-white">(${bx}, ${bz})</span></div>
+          <div>Chunk: <span class="font-mono text-white">(${cx}, ${cz})</span></div>
+
+        </div>
+        ${(() => {
+          const dist = Math.hypot(bx, bz);
+          const outside25 = dist >= 400;
+          let hint = '';
+          if (bid === 19) hint = `Làng Chài — ${outside25 ? 'Ngoài vùng cấm 400 block (25 chunk) từ tâm (0,0); cần cụm Bãi Biển nằm gần Biển' : 'Trong vùng cấm 400 block (25 chunk) quanh tâm (0,0), không sinh Làng Chài'}`;
+          else if (bid === 61) hint = 'Làng Tuyết — 12/12 điểm mẫu quanh khu vực phải nằm trong biome Chân Núi Tuyết; 2 làng phải cách nhau ít nhất 512 block (32 chunk)';
+          else if (bid === 50 || bid === 51) hint = `Kho báu Đảo Hoang — ${outside25 ? 'Ngoài vùng cấm 400 block (25 chunk) từ tâm (0,0)' : 'Trong vùng cấm 400 block (25 chunk) quanh tâm (0,0)'} · Có thể gặp Đền Đảo`;
+          else if (bid === 52 || bid === 53) hint = `Thuyền Hải Tặc — ${outside25 ? 'Ngoài vùng cấm 400 block (25 chunk) từ tâm (0,0)' : 'Trong vùng cấm 400 block (25 chunk) quanh tâm (0,0)'}`;
+          else if (bid === 54 || bid === 55) hint = `Nhà Hải Tặc — ${outside25 ? 'Ngoài vùng cấm 400 block (25 chunk) từ tâm (0,0)' : 'Trong vùng cấm 400 block (25 chunk) quanh tâm (0,0)'}`;
+          else if (bid === 49) hint = `Rạn san hô — ${outside25 ? 'Ngoài vùng cấm 400 block (25 chunk) từ tâm (0,0); 2 công trình cách nhau ít nhất 512 block (32 chunk)' : 'Trong vùng cấm 400 block (25 chunk) quanh tâm (0,0)'}`;
+          else if ((bid >= 57 && bid <= 60) || bid === 62) hint = 'Tế Đàn Băng Nguyên — 12/12 điểm mẫu quanh khu vực phải nằm trong biome Núi Tuyết; 2 tế đàn cách nhau ít nhất 320 block (20 chunk)';
+          else if (bid === 47 || bid === 48) hint = 'Công trình Ốc Đảo — 2 công trình phải cách nhau ít nhất 160 block (10 chunk)';
+          return hint ? `<div class="mt-2 pt-1.5 border-t border-slate-700/70 text-[11px] text-cyan-300 leading-snug">${hint}</div>` : '';
+        })()}
+      `;
+    }
+
+    // Pan & Zoom Handlers
+    let isDragging = false;
+    let dragMoved = false;
+    let lastMouseX = 0, lastMouseY = 0;
+
+    function screenToWorld(clientX, clientY) {
+      const rect = mapContainer.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      const bx = Math.floor((sx - rect.width / 2) / state.pxPerBlock + state.centerX);
+      const bz = Math.floor((sy - rect.height / 2) / state.pxPerBlock + state.centerZ);
+      return { bx, bz };
+    }
+
+    const activePointers = new Map();
+    let pinchStartDist = 0;
+    let pinchStartPpb = 1;
+    let lastTapTime = 0;
+    let lastTapX = 0;
+    let lastTapY = 0;
+
+    function zoomAtPoint(clientX, clientY, nextPpb) {
+      const clamped = Math.min(8, Math.max(0.15, nextPpb));
+      const rect = mapContainer.getBoundingClientRect();
+      const sx = clientX - rect.left - rect.width / 2;
+      const sy = clientY - rect.top - rect.height / 2;
+      const wx = sx / state.pxPerBlock + state.centerX;
+      const wz = sy / state.pxPerBlock + state.centerZ;
+      state.pxPerBlock = clamped;
+      state.centerX = wx - sx / state.pxPerBlock;
+      state.centerZ = wz - sy / state.pxPerBlock;
+      scheduleRender();
+    }
+
+    function getPinchPair() {
+      const pts = Array.from(activePointers.values());
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy) || 1,
+        cx: (pts[0].x + pts[1].x) / 2,
+        cy: (pts[0].y + pts[1].y) / 2,
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      if (activePointers.size === 1) {
+        isDragging = true;
+        dragMoved = false;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+      } else if (activePointers.size === 2) {
+        isDragging = false;
+        dragMoved = true;
+        const pair = getPinchPair();
+        pinchStartDist = pair.dist;
+        pinchStartPpb = state.pxPerBlock;
+        lastMouseX = pair.cx;
+        lastMouseY = pair.cy;
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (activePointers.size >= 2) {
+        const pair = getPinchPair();
+        const scale = pair.dist / (pinchStartDist || 1);
+        const dx = pair.cx - lastMouseX;
+        const dy = pair.cy - lastMouseY;
+        state.centerX -= dx / state.pxPerBlock;
+        state.centerZ -= dy / state.pxPerBlock;
+        lastMouseX = pair.cx;
+        lastMouseY = pair.cy;
+        zoomAtPoint(pair.cx, pair.cy, pinchStartPpb * scale);
+        return;
+      }
+      if (isDragging && activePointers.size === 1) {
+        const dx = e.clientX - lastMouseX;
+        const dy = e.clientY - lastMouseY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+        state.centerX -= dx / state.pxPerBlock;
+        state.centerZ -= dy / state.pxPerBlock;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        scheduleRender();
+        return;
+      }
+      if (e.pointerType === 'mouse') {
+        hoverAt = screenToWorld(e.clientX, e.clientY);
+        showHover();
+      }
+    });
+
+    let hoverAt = null, hoverBusy = false;
+    function showHover() {
+      if (hoverBusy || !hoverAt || !state.gen) return;
+      const { bx, bz } = hoverAt;
+      hoverAt = null;
+      hoverBusy = true;
+      queryBiome(bx, bz, (bid) => {
+        hoverBusy = false;
+        const info = BIOMES[bid] || { name: `Biome #${bid}`, color: '#94a3b8' };
+        setText('hoverCoords', `X: ${bx}, Z: ${bz}`);
+        setText('hoverChunk', `(${bx >> 4}, ${bz >> 4})`);
+        setText('hoverBiome', info.name);
+        $('hoverSwatch').style.background = info.color;
+        showHover();
+      });
+    }
+
+    function endPointer(e, isTap) {
+      const wasCount = activePointers.size;
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 1) {
+        const rem = Array.from(activePointers.values())[0];
+        lastMouseX = rem.x;
+        lastMouseY = rem.y;
+        isDragging = true;
+        dragMoved = true;
+        return;
+      }
+      if (activePointers.size === 0) {
+        if (isTap && wasCount === 1 && isDragging && !dragMoved) {
+          const now = Date.now();
+          const distTap = Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY);
+          if (e.pointerType !== 'mouse' && now - lastTapTime < 280 && distTap < 24) {
+            zoomAtPoint(e.clientX, e.clientY, state.pxPerBlock * 1.6);
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+            lastTapX = e.clientX;
+            lastTapY = e.clientY;
+            const { bx, bz } = screenToWorld(e.clientX, e.clientY);
+            hoverAt = { bx, bz };
+            showHover();
+            updatePinInfo(bx, bz);
+            scheduleRender();
+          }
+        }
+        isDragging = false;
+      }
+    }
+
+    canvas.addEventListener('pointercancel', (e) => endPointer(e, false));
+    canvas.addEventListener('pointerup', (e) => endPointer(e, true));
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+      zoomAtPoint(e.clientX, e.clientY, state.pxPerBlock * factor);
+    }, { passive: false });
+
+    // Button & Control Wiring
+    document.getElementById('generateBtn').addEventListener('click', rebuildWorld);
+    document.getElementById('seedInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') rebuildWorld();
+    });
+    document.getElementById('worldSizeSelect').addEventListener('change', rebuildWorld);
+
+    document.getElementById('randomSeedBtn').addEventListener('click', () => {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let s = '';
+      for (let i = 0; i < 9; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('seedInput').value = s;
+      rebuildWorld();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('seedInput').value = btn.dataset.seed;
+        rebuildWorld();
+      });
+    });
+
+    document.getElementById('goCoordsBtn').addEventListener('click', () => {
+      const x = Number(document.getElementById('coordXInput').value) || 0;
+      const z = Number(document.getElementById('coordZInput').value) || 0;
+      state.centerX = x;
+      state.centerZ = z;
+      updatePinInfo(x, z);
+      scheduleRender();
+    });
+
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      state.centerX = 0;
+      state.centerZ = 0;
+      document.getElementById('coordXInput').value = 0;
+      document.getElementById('coordZInput').value = 0;
+      scheduleRender();
+    });
+
+    document.getElementById('toggleChunkGrid').addEventListener('change', (e) => {
+      state.showChunkGrid = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('toggleRegionGrid').addEventListener('change', (e) => {
+      state.showRegionGrid = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('toggleSnowyMtn').addEventListener('change', (e) => {
+      state.showSnowyMtn = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('toggleVolcano').addEventListener('change', (e) => {
+      state.showVolcano = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('gameModeSelect').addEventListener('change', (e) => {
+      state.gameMode = e.target.value;
+      querySpawn();
+      scheduleRender();
+    });
+    document.getElementById('toggleSpawn').addEventListener('change', (e) => {
+      state.showSpawn = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('goSpawnBtn').addEventListener('click', () => {
+      if (state.spawn && state.spawn.found) {
+        state.centerX = state.spawn.bx;
+        state.centerZ = state.spawn.bz;
+        scheduleRender();
+      } else {
+        querySpawn(true);
+      }
+    });
+    document.getElementById('toggleOasis').addEventListener('change', (e) => {
+      state.showOasis = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('toggleRngZones').addEventListener('change', (e) => {
+      state.showRngZones = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('toggleAirIsland').addEventListener('change', (e) => {
+      state.showAirIsland = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('toggleVoronoi').addEventListener('change', (e) => {
+      state.useVoronoi = e.target.checked;
+      if (state.pin) updatePinInfo(state.pin.bx, state.pin.bz);
+    });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      state.pxPerBlock = Math.min(8, state.pxPerBlock * 1.35);
+      scheduleRender();
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      state.pxPerBlock = Math.max(0.15, state.pxPerBlock / 1.35);
+      scheduleRender();
+    });
+
+    document.getElementById('clearPinBtn').addEventListener('click', () => {
+      state.pin = null;
+      document.getElementById('clearPinBtn').classList.add('hidden');
+      document.getElementById('pinCard').innerHTML = '<p class="text-slate-400">Nhấp chuột vào bản đồ để ghim tọa độ và xem chi tiết quần xã.</p>';
+      scheduleRender();
+    });
+
+    document.getElementById('clearFilterBtn').addEventListener('click', () => {
+      state.highlightBiome = null;
+      updateFilterUI();
+      renderLegend(document.getElementById('biomeSearchInput').value);
+      scheduleRender();
+    });
+
+    document.getElementById('biomeSearchInput').addEventListener('input', (e) => {
+      renderLegend(e.target.value);
+    });
+
+    function setSidebarOpen(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      sb.classList.toggle('translate-x-full', !open);
+      if (bd) bd.classList.toggle('hidden', !open);
+    }
+    document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+      const isClosed = document.getElementById('sidebar').classList.contains('translate-x-full');
+      setSidebarOpen(isClosed);
+    });
+    const _closeSbBtn = document.getElementById('closeSidebarBtn');
+    if (_closeSbBtn) _closeSbBtn.addEventListener('click', () => setSidebarOpen(false));
+    const _sbBackdrop = document.getElementById('sidebarBackdrop');
+    if (_sbBackdrop) _sbBackdrop.addEventListener('click', () => setSidebarOpen(false));
+
+    document.getElementById('exportPngBtn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `mira_code_${state.seedStr}.png`;
+      render();
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    function initNearestSelect() {
+      const sel = $('nearestTargetSelect');
+      const structs = [
+        ['struct:snowy', '▲ Núi Tuyết'],
+        ['struct:volcano', '⛰ Núi Lửa'],
+        ['struct:volcano_altar', '🔥 Tế Đàn Núi Lửa'],
+        ['struct:oasis', '🌴 Ốc Đảo Sa Mạc']
+      ];
+      const zones = [
+        ['zone:fishing_village', '🏠 Vùng Làng Chài (Bãi Biển, cách tâm ≥400 block)'],
+        ['zone:treasure', '💎 Vùng Kho Báu (Đảo Hoang, cách tâm ≥400 block)'],
+        ['zone:pirate_ship', '🏴‍☠️ Vùng Thuyền Hải Tặc (Đảo Đất Đỏ, cách tâm ≥400 block)'],
+        ['zone:pirate_hut', '🏚 Vùng Nhà Hải Tặc (Đảo San Hô, cách tâm ≥400 block)'],
+        ['zone:ocean_monument', '🪸 Vùng Rạn san hô (cách tâm ≥400 block)'],
+        ['zone:snow_village', '❄️ Vùng Làng Tuyết (Chân Núi Tuyết, cách nhau ≥32 chunk)'],
+        ['zone:ice_altar', '🧊 Vùng Tế Đàn Băng (Núi Tuyết, cách nhau ≥20 chunk)'],
+        ['zone:oasis_struct', '🏛 Vùng Công trình Ốc Đảo'],
+        ['zone:island_temple', '⛩ Vùng Đền Đảo (Đảo Hoang)'],
+        ['zone:shipwreck', '🚢 Vùng Xác Tàu Đắm (Biển Sâu, cách nhau ≥32 chunk)'],
+        ['zone:desert_village', '🏜 Vùng Làng Sa Mạc (Sa Mạc / Ốc Đảo, cách nhau ≥10 chunk)'],
+        ['zone:air_island', '☁ Đảo Bay (xấp xỉ)']
+      ];
+      const mkGroup = (label, items) => {
+        const og = document.createElement('optgroup');
+        og.label = label;
+        for (const [val, text] of items) {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = text;
+          og.appendChild(opt);
+        }
+        return og;
+      };
+      sel.appendChild(mkGroup('Công trình (Chính xác)', structs));
+      sel.appendChild(mkGroup('Vùng sinh Công trình', zones));
+      const biomeItems = Object.entries(BIOMES)
+        .map(([id, info]) => [Number(id), info.name])
+        .sort((a, b) => a[0] - b[0])
+        .map(([id, name]) => [`biome:${id}`, name]);
+      sel.appendChild(mkGroup('Quần xã (Biomes)', biomeItems));
+    }
+
+    function compassDir(dx, dz) {
+      if (dx === 0 && dz === 0) return 'Ngay tại đây';
+      const ang = Math.atan2(dz, dx) * 180 / Math.PI; // 0 = Đông (+X), 90 = Nam (+Z)
+      const dirs = ['Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc', 'Bắc', 'Đông Bắc'];
+      return dirs[Math.round(((ang + 360) % 360) / 45) % 8];
+    }
+
+    $('findNearestBtn').addEventListener('click', () => {
+      if (!state.gen) return;
+      const target = $('nearestTargetSelect').value;
+      if (target === 'zone:air_island' && !state.showAirIsland) {
+        state.showAirIsland = true;
+        $('toggleAirIsland').checked = true;
+      }
+      const ox = state.pin ? state.pin.bx : Math.round(state.centerX);
+      const oz = state.pin ? state.pin.bz : Math.round(state.centerZ);
+      const resEl = $('nearestResult');
+      const btn = $('findNearestBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang tìm...';
+      resEl.classList.remove('hidden');
+      resEl.textContent = 'Đang quét bản đồ...';
+      queryNearest(ox, oz, target, (res) => {
+        btn.disabled = false;
+        btn.textContent = 'Tìm';
+        if (!res || !res.found) {
+          resEl.innerHTML = '<span class="text-amber-300">Không tìm thấy trong bán kính ~5,120 block quanh điểm đứng.</span>';
+          return;
+        }
+        const dist = Math.round(Math.hypot(res.bx - ox, res.bz - oz));
+        const dir = compassDir(res.bx - ox, res.bz - oz);
+        state.centerX = res.bx;
+        state.centerZ = res.bz;
+        $('coordXInput').value = res.bx;
+        $('coordZInput').value = res.bz;
+        updatePinInfo(res.bx, res.bz);
+        scheduleRender();
+        resEl.innerHTML = `Thấy tại <span class="font-mono text-emerald-300 font-semibold">(${res.bx}, ${res.bz})</span> · Cách <span class="font-mono text-white">${dist.toLocaleString('vi-VN')}</span> block (${dir})`;
+      });
+    });
+
+    window.addEventListener('load', () => {
+      initNearestSelect();
+      function setPlanet(p) {
+        if (state.planet === p) return;
+        state.planet = p;
+        state.highlightBiome = null;
+        const isHoras = p === 'horas';
+        $('planetMiraBtn').className = isHoras
+          ? 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition-colors'
+          : 'px-2.5 py-1 rounded-md bg-emerald-600 text-white transition-colors';
+        $('planetHorasBtn').className = isHoras
+          ? 'px-2.5 py-1 rounded-md bg-fuchsia-600 text-white transition-colors'
+          : 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition-colors';
+        $('mapTitle').textContent = isHoras ? 'Bản Đồ Biome Hành Tinh Horas' : 'Bản Đồ Biome Hành Tinh Mira';
+        $('horasLayerWrap').classList.toggle('hidden', !isHoras);
+        const isSurf = isHoras && state.horasLayer === 'surface';
+        $('horasAirBtn').className = !isSurf
+          ? 'px-2 py-1 rounded-md bg-fuchsia-600 text-white transition-colors'
+          : 'px-2 py-1 rounded-md text-slate-300 hover:text-white transition-colors';
+        $('horasSurfBtn').className = isSurf
+          ? 'px-2 py-1 rounded-md bg-fuchsia-600 text-white transition-colors'
+          : 'px-2 py-1 rounded-md text-slate-300 hover:text-white transition-colors';
+        $('mapSubtitle').textContent = isHoras
+          ? (isSurf
+              ? 'Mini World: CREATA (Horas — Bề mặt)'
+              : 'Mini World: CREATA (Horas — Đảo bay)')
+          : 'Mini World: CREATA (Hành tinh Mira — 1.7.15)';
+        updateFilterUI();
+        renderLegend(document.getElementById('biomeSearchInput').value);
+        rebuildWorld();
+      }
+      $('planetMiraBtn').addEventListener('click', () => setPlanet('mira'));
+      $('planetHorasBtn').addEventListener('click', () => setPlanet('horas'));
+      function setHorasLayer(layer) {
+        if (state.horasLayer === layer && state.planet === 'horas') return;
+        state.horasLayer = layer;
+        state.planet = 'horas';
+        state.highlightBiome = null;
+        const isSurf = layer === 'surface';
+        $('horasLayerWrap').classList.remove('hidden');
+        $('horasAirBtn').className = !isSurf
+          ? 'px-2 py-1 rounded-md bg-fuchsia-600 text-white transition-colors'
+          : 'px-2 py-1 rounded-md text-slate-300 hover:text-white transition-colors';
+        $('horasSurfBtn').className = isSurf
+          ? 'px-2 py-1 rounded-md bg-fuchsia-600 text-white transition-colors'
+          : 'px-2 py-1 rounded-md text-slate-300 hover:text-white transition-colors';
+        $('mapSubtitle').textContent = isSurf
+          ? 'Mini World: CREATA (Horas — Bề mặt)'
+          : 'Mini World: CREATA (Horas — Đảo bay)';
+        updateFilterUI();
+        renderLegend(document.getElementById('biomeSearchInput').value);
+        rebuildWorld();
+      }
+      $('horasAirBtn').addEventListener('click', () => setHorasLayer('air'));
+      $('horasSurfBtn').addEventListener('click', () => setHorasLayer('surface'));
+
+      renderLegend();
+      startWorkers();
+      resizeCanvas();
+      rebuildWorld();
+    });
+
+  </script>
+</body>
+</html>
